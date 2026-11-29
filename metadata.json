@@ -1,0 +1,6 @@
+{
+  "name": "NE><US AI",
+  "description": "Minimalist high-contrast AI workspace with voice commands, real-time data analysis, code editing & live preview, image generation, E2EE cloud sync, GitHub export, Vercel deploy, and Slack alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

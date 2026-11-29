@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user settings, E2EE vault verifier, 2FA configuration, and accessibility preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name of the user." },
+        "email": { "type": "string", "description": "User email address." },
+        "twoFactorEnabled": { "type": "boolean", "description": "Whether TOTP two-factor authentication is enabled." },
+        "totpSecretCiphertext": { "type": "string", "description": "Client-encrypted TOTP secret." },
+        "biometricLockEnabled": { "type": "boolean", "description": "Whether biometric unlock is required." },
+        "e2eeEnabled": { "type": "boolean", "description": "Whether end-to-end encryption is active." },
+        "e2eeSalt": { "type": "string", "description": "Base64 salt for E2EE key derivation." },
+        "e2eeVerifier": { "type": "string", "description": "AES-GCM verifier token for E2EE passphrase checks." },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "DARK", "LIGHT"] },
+        "fontScale": { "type": "number", "description": "Accessibility font scale factor." },
+        "pushAlertsEnabled": { "type": "boolean", "description": "Whether critical system push notifications are enabled." },
+        "highContrastMode": { "type": "boolean", "description": "Whether maximum contrast mode is active." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "twoFactorEnabled",
+        "biometricLockEnabled",
+        "e2eeEnabled",
+        "themeMode",
+        "fontScale",
+        "pushAlertsEnabled",
+        "highContrastMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiThread": {
+      "title": "AiThread",
+      "description": "Cloud-synced AI research, analysis, code, or image session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "mode": { "type": "string", "enum": ["RESEARCH", "CODE", "DATA", "IMAGE"] },
+        "modelName": { "type": "string" },
+        "encryptedPreview": { "type": "string" },
+        "e2eeProtected": { "type": "boolean" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "mode", "modelName", "e2eeProtected", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ThreadMessage": {
+      "title": "ThreadMessage",
+      "description": "Encrypted message inside an AI thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "threadId": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "ASSISTANT", "SYSTEM"] },
+        "encryptedContent": { "type": "string" },
+        "encryptedMetricsJson": { "type": "string" },
+        "attachmentNames": { "type": "array" },
+        "modelUsed": { "type": "string" },
+        "e2eeProtected": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "threadId", "role", "encryptedContent", "e2eeProtected", "createdAt"]
+    },
+    "CodeProject": {
+      "title": "CodeProject",
+      "description": "Code studio project with version control and GitHub/Vercel integration metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "language": { "type": "string" },
+        "encryptedCode": { "type": "string" },
+        "e2eeProtected": { "type": "boolean" },
+        "currentVersion": { "type": "integer" },
+        "githubRepo": { "type": "string" },
+        "vercelProjectName": { "type": "string" },
+        "vercelDeployUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "language", "encryptedCode", "e2eeProtected", "currentVersion", "createdAt", "updatedAt"]
+    },
+    "CodeRevision": {
+      "title": "CodeRevision",
+      "description": "Immutable version control commit snapshot for a CodeProject.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "versionNumber": { "type": "integer" },
+        "versionTag": { "type": "string" },
+        "commitMessage": { "type": "string" },
+        "encryptedCode": { "type": "string" },
+        "e2eeProtected": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "projectId", "versionNumber", "versionTag", "commitMessage", "encryptedCode", "e2eeProtected", "createdAt"]
+    },
+    "SystemAlert": {
+      "title": "SystemAlert",
+      "description": "Critical security, sync, GitHub, Vercel, or Slack alert entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["SECURITY", "GITHUB", "VERCEL", "SLACK", "SYNC", "SYSTEM"] },
+        "severity": { "type": "string", "enum": ["INFO", "SUCCESS", "WARNING", "CRITICAL"] },
+        "title": { "type": "string" },
+        "encryptedMessage": { "type": "string" },
+        "externalUrl": { "type": "string" },
+        "acknowledged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "severity", "title", "encryptedMessage", "acknowledged", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user security profile, E2EE vault verifier, and accessibility preferences."
+    },
+    "/users/{userId}/threads/{threadId}": {
+      "schema": { "$ref": "#/entities/AiThread" },
+      "description": "User's cloud-synced AI threads."
+    },
+    "/users/{userId}/threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ThreadMessage" },
+      "description": "Encrypted messages within an AI thread."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/CodeProject" },
+      "description": "User's code editor projects and deployment targets."
+    },
+    "/users/{userId}/projects/{projectId}/revisions/{revisionId}": {
+      "schema": { "$ref": "#/entities/CodeRevision" },
+      "description": "Version control commit history for a code project."
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/SystemAlert" },
+      "description": "Critical system and deployment alerts synced across devices."
+    }
+  }
+}

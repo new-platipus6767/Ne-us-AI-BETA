@@ -1,0 +1,1534 @@
+11:59:47.661
+System
+Build
+ Render Start 
+11:59:48.062
+Backend
+Log
+ Starting build...
+  Reusing configuration cache.
+  > Task :app:preBuild UP-TO-DATE
+  > Task :app:generateDebugAssets UP-TO-DATE
+  > Task :app:preDebugBuild UP-TO-DATE
+  > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+  > Task :app:processDebugGoogleServices UP-TO-DATE
+  > Task :app:generateDebugBuildConfig UP-TO-DATE
+  > Task :app:generateDebugResources UP-TO-DATE
+  > Task :app:packageDebugResources UP-TO-DATE
+  > Task :app:javaPreCompileDebug UP-TO-DATE
+  > Task :app:checkDebugDuplicateClasses UP-TO-DATE
+  > Task :app:desugarDebugFileDependencies UP-TO-DATE
+  > Task :app:mergeExtDexDebug UP-TO-DATE
+  > Task :app:mergeLibDexDebug UP-TO-DATE
+  > Task :app:mergeDebugAssets UP-TO-DATE
+  > Task :app:checkDebugAarMetadata UP-TO-DATE
+  > Task :app:compressDebugAssets UP-TO-DATE
+  > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+  > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+  > Task :app:extractDeepLinksDebug UP-TO-DATE
+  > Task :app:processDebugMainManifest UP-TO-DATE
+  > Task :app:processDebugManifest UP-TO-DATE
+  > Task :app:mergeDebugResources UP-TO-DATE
+  > Task :app:processDebugManifestForPackage UP-TO-DATE
+  > Task :app:validateSigningDebug UP-TO-DATE
+  > Task :app:mergeDebugJniLibFolders UP-TO-DATE
+  > Task :app:writeDebugAppMetadata UP-TO-DATE
+  > Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+  > Task :app:processDebugNavigationResources UP-TO-DATE
+  > Task :app:compileDebugNavigationResources UP-TO-DATE
+  > Task :app:parseDebugLocalResources UP-TO-DATE
+  > Task :app:mergeDebugNativeLibs UP-TO-DATE
+  > Task :app:generateDebugRFile UP-TO-DATE
+  > Task :app:stripDebugDebugSymbols UP-TO-DATE
+  > Task :app:processDebugResources UP-TO-DATE
+  > Task :app:kspDebugKotlin
+  > Task :app:compileDebugKotlin
+  > Task :app:processDebugJavaRes UP-TO-DATE
+  > Task :app:mergeDebugJavaResource UP-TO-DATE
+  > Task :app:compileDebugJavaWithJavac UP-TO-DATE
+  > Task :app:dexBuilderDebug
+  > Task :app:mergeProjectDexDebug
+  > Task :app:packageDebug
+  > Task :app:assembleDebug
+  > Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+  
+  BUILD SUCCESSFUL in 6s
+  39 actionable tasks: 5 executed, 34 up-to-date
+  Configuration cache entry reused. 
+11:59:48.062
+Backend
+Log
+ Build successful. 
+11:59:48.165
+Backend
+Log
+ CONNECTED 
+11:59:48.193
+System
+Build
+ Render End 
+12:00:10.393
+Android
+Debug
+ 11-28 10:59:57.330 6952 D/EGL_emulation: app_time_stats: avg=67111.30ms min=13.59ms max=200737.42ms count=3 
+12:00:10.393
+Android
+Warning
+ 11-28 10:59:57.418 6952 W/WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+Set 'android:enableOnBackInvokedCallback="true"' in the application manifest. 
+12:00:10.393
+Android
+Log
+ 11-28 10:59:58.115 6952 I/HWUI    : Davey! duration=758ms; Flags=1, FrameTimelineVsyncId=55214, IntendedVsync=965399086842, Vsync=965399086842, InputEventId=0, HandleInputStart=965410947209, AnimationStart=965410949000, PerformTraversalsStart=965613777042, DrawStart=966141951584, FrameDeadline=965415753508, FrameInterval=965410936792, FrameStartTime=16666666, SyncQueued=966146242959, SyncStart=966154887376, IssueDrawCommandsStart=966155202292, SwapBuffers=966156664834, FrameCompleted=966166121917, DequeueBufferDuration=1750, QueueBufferDuration=178000, GpuCompleted=966166121917, SwapBuffersCompleted=966158796667, DisplayPresentTime=-71033918664238107, CommandSubmissionCompleted=966156664834,  
+12:00:10.393
+Android
+Log
+ 11-28 10:59:58.136 6952 I/Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread. 
+12:00:10.393
+Android
+Debug
+ 11-28 10:59:58.340 6952 D/EGL_emulation: app_time_stats: avg=36.90ms min=1.52ms max=124.69ms count=15 
+12:00:10.393
+Android
+Log
+ 11-28 10:59:58.387 6952 I/HWUI    : Davey! duration=762ms; Flags=0, FrameTimelineVsyncId=55239, IntendedVsync=965565753502, Vsync=966199086810, InputEventId=0, HandleInputStart=966228541751, AnimationStart=966228544001, PerformTraversalsStart=966264174376, DrawStart=966299825001, FrameDeadline=966199086810, FrameInterval=966215362042, FrameStartTime=16666666, SyncQueued=966302797792, SyncStart=966325459584, IssueDrawCommandsStart=966325522709, SwapBuffers=966326140834, FrameCompleted=966350764126, DequeueBufferDuration=4875, QueueBufferDuration=3581667, GpuCompleted=966350764126, SwapBuffersCompleted=966331357542, DisplayPresentTime=-70403902796345089, CommandSubmissionCompleted=966326140834,  
+12:00:10.393
+Android
+Log
+ 11-28 10:59:58.497 6952 I/HWUI    : Davey! duration=872ms; Flags=0, FrameTimelineVsyncId=55239, IntendedVsync=965565753502, Vsync=966199086810, InputEventId=-525049077, HandleInputStart=966228541751, AnimationStart=966228544001, PerformTraversalsStart=966264174376, DrawStart=966349224584, FrameDeadline=966482420132, FrameInterval=966215362042, FrameStartTime=16666666, SyncQueued=966349987459, SyncStart=966432911084, IssueDrawCommandsStart=966432944084, SwapBuffers=966446023417, FrameCompleted=966520951626, DequeueBufferDuration=56477084, QueueBufferDuration=420333, GpuCompleted=966520951626, SwapBuffersCompleted=966520904709, DisplayPresentTime=0, CommandSubmissionCompleted=966446023417,  
+12:00:10.393
+Android
+Warning
+ 11-28 10:59:58.705 6952 W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@2565871 
+12:00:10.393
+Android
+Debug
+ 11-28 10:59:59.365 6952 D/EGL_emulation: app_time_stats: avg=37.24ms min=15.31ms max=88.19ms count=14 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:00.393 6952 D/EGL_emulation: app_time_stats: avg=460.55ms min=23.47ms max=897.64ms count=2 
+12:00:10.393
+Android
+Warning
+ 11-28 11:00:00.529 6952 W/WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+Set 'android:enableOnBackInvokedCallback="true"' in the application manifest. 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:01.402 6952 D/EGL_emulation: app_time_stats: avg=39.67ms min=16.73ms max=94.22ms count=16 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:02.488 6952 D/InsetsController: show(ime(), fromIme=false) 
+12:00:10.393
+Android
+Log
+ 11-28 11:00:02.490 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:18769687: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:02.493 6952 D/InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{7eb1881 VFED..... .F....ID 0,0-840,717 aid=1073741826} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:02.505 6952 D/EGL_emulation: app_time_stats: avg=555.65ms min=87.25ms max=1246.69ms count=3 
+12:00:10.393
+Android
+Log
+ 11-28 11:00:02.514 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:27d5a49e: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:02.515 6952 D/InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{7eb1881 VFED..... .F...... 0,0-840,717 aid=1073741826} flags=0 reason=SHOW_SOFT_INPUT 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:02.976 6952 D/InsetsController: show(ime(), fromIme=true) 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:02.994 6952 D/InsetsController: show(ime(), fromIme=true) 
+12:00:10.393
+Android
+Log
+ 11-28 11:00:02.996 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:27d5a49e: onCancelled at PHASE_CLIENT_APPLY_ANIMATION 
+12:00:10.393
+Android
+Warning
+ 11-28 11:00:03.129 6952 W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.aistudio.nexusai.nx7k2q 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:03.172 6952 D/EGL_emulation: app_time_stats: avg=861.74ms min=25.69ms max=1697.79ms count=2 
+12:00:10.393
+Android
+Log
+ 11-28 11:00:03.497 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:18769687: onShown 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:03.661 6952 D/EGL_emulation: app_time_stats: avg=112.45ms min=11.79ms max=526.56ms count=8 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:04.291 6952 D/EGL_emulation: app_time_stats: avg=256.53ms min=77.13ms max=747.79ms count=4 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:04.662 6952 D/EGL_emulation: app_time_stats: avg=125.49ms min=3.54ms max=294.79ms count=6 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:05.546 6952 D/EGL_emulation: app_time_stats: avg=1215.92ms min=1215.92ms max=1215.92ms count=1 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:05.671 6952 D/EGL_emulation: app_time_stats: avg=125.85ms min=12.62ms max=300.57ms count=7 
+12:00:10.393
+Android
+Log
+ 11-28 11:00:06.059 6952 I/TextToSpeech: Sucessfully bound to com.google.android.tts 
+12:00:10.393
+Android
+Warning
+ 11-28 11:00:06.090 6952 W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@8575883 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:06.139 6952 D/HWUI    : endAllActiveAnimators on 0xb400007d58cc45b0 (UnprojectedRipple) with handle 0xb400007dc8cdfef0 
+12:00:10.393
+Android
+Warning
+ 11-28 11:00:06.734 6952 W/.nexusai.nx7k2q: Cleared Reference was only reachable from finalizer (only reported once) 
+12:00:10.393
+Android
+Debug
+ 11-28 11:00:06.826 6952 D/EGL_emulation: app_time_stats: avg=616.67ms min=40.44ms max=1192.90ms count=2 
+12:00:10.393
+Android
+Log
+ 11-28 11:00:06.828 6952 I/.nexusai.nx7k2q: Background concurrent mark compact GC freed 3233KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 7374KB/14MB, paused 1.282ms,2.180ms total 172.432ms 
+12:00:10.393
+Android
+Warning
+ 11-28 11:00:06.856 6952 W/.nexusai.nx7k2q: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references 
+12:00:10.393
+Android
+Log
+ 11-28 11:00:06.903 6952 I/HWUI    : Davey! duration=1110ms; Flags=0, FrameTimelineVsyncId=57277, IntendedVsync=973832419838, Vsync=973832419838, InputEventId=0, HandleInputStart=973835043046, AnimationStart=973835043838, PerformTraversalsStart=974478937005, DrawStart=974884597171, FrameDeadline=973849086504, FrameInterval=973835038504, FrameStartTime=16666666, SyncQueued=974899956630, SyncStart=974903436671, IssueDrawCommandsStart=974904205963, SwapBuffers=974915050046, FrameCompleted=974946287421, DequeueBufferDuration=3958, QueueBufferDuration=617750, GpuCompleted=974946287421, SwapBuffersCompleted=974930392963, DisplayPresentTime=0, CommandSubmissionCompleted=974915050046,  
+12:00:10.393
+Android
+Log
+ 11-28 11:00:06.924 6952 I/Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread. 
+12:00:10.393
+Android
+Log
+ 11-28 11:00:06.932 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:62af7c87: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+com.aistudio.nexusai.nx7k2q:62af7c87: onFailed at PHASE_CLIENT_VIEW_SERVED 
+12:00:10.393
+Android
+Log
+ 11-28 11:00:07.020 6952 I/.nexusai.nx7k2q: Compiler allocated 4895KB to compile kotlin.Unit com.example.ui.screens.NexusMainScaffoldKt.AuthenticatedNexusApp$lambda$21$4$2(boolean, androidx.compose.runtime.MutableIntState, com.example.data.ai.VoiceAndSpeechManager, com.example.ui.viewmodel.WorkspaceViewModel, androidx.compose.runtime.State, com.example.ui.viewmodel.CodeStudioViewModel, androidx.compose.runtime.State, androidx.compose.runtime.MutableIntState, com.example.ui.viewmodel.AuthSecurityViewModel, java.lang.String, boolean, kotlin.jvm.functions.Function0, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int) 
+12:00:10.393
+Android
+Warning
+ 11-28 11:00:07.099 6952 W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection 
+12:00:10.393
+Android
+Log
+ 11-28 11:00:07.140 6952 I/HWUI    : Davey! duration=881ms; Flags=0, FrameTimelineVsyncId=57331, IntendedVsync=974182419824, Vsync=975015753124, InputEventId=0, HandleInputStart=975016967588, AnimationStart=975016968797, PerformTraversalsStart=975024144380, DrawStart=975024169422, FrameDeadline=974965753126, FrameInterval=975016310130, FrameStartTime=16666666, SyncQueued=975026205588, SyncStart=975026573922, IssueDrawCommandsStart=975027394255, SwapBuffers=975038180713, FrameCompleted=975064086797, DequeueBufferDuration=2000, QueueBufferDuration=481750, GpuCompleted=975064086797, SwapBuffersCompleted=975044330088, DisplayPresentTime=72904454231491445, CommandSubmissionCompleted=975038180713,  
+12:00:10.393
+Android
+Log
+ 11-28 11:00:07.198 6952 I/.nexusai.nx7k2q: Compiler allocated 10MB to compile void com.example.ui.screens.ResearchScreenKt.ResearchScreen(com.example.ui.viewmodel.WorkspaceUiState, com.example.ui.viewmodel.CodeStudioUiState, com.example.data.ai.VoiceAndSpeechManager, boolean, java.lang.String, java.lang.String, boolean, boolean, int, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int) 
+12:00:30.378
+Android
+Log
+ 11-28 11:00:07.560 6952 I/TextToSpeech: Connected to TTS engine 
+12:00:30.378
+Android
+Log
+ 11-28 11:00:07.574 6952 I/TextToSpeech: Setting up the connection to TTS engine... 
+12:02:10.584
+Android
+Debug
+ 11-28 11:02:01.786 6952 D/InsetsController: show(ime(), fromIme=false) 
+12:02:10.584
+Android
+Log
+ 11-28 11:02:01.787 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:9501ba95: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false 
+12:02:10.584
+Android
+Debug
+ 11-28 11:02:01.788 6952 D/InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{8387763 VFED..... .F....ID 0,0-1080,2400 aid=1073741827} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API 
+12:02:10.584
+Android
+Debug
+ 11-28 11:02:01.802 6952 D/EGL_emulation: app_time_stats: avg=28734.24ms min=67.10ms max=114661.86ms count=4 
+12:02:10.584
+Android
+Log
+ 11-28 11:02:01.815 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:db10e69c: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false 
+12:02:10.584
+Android
+Debug
+ 11-28 11:02:01.815 6952 D/InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{8387763 VFED..... .F....ID 0,0-1080,2400 aid=1073741827} flags=0 reason=SHOW_SOFT_INPUT 
+12:02:10.584
+Android
+Debug
+ 11-28 11:02:02.085 6952 D/InsetsController: show(ime(), fromIme=true) 
+12:02:10.584
+Android
+Debug
+ 11-28 11:02:02.089 6952 D/InsetsController: show(ime(), fromIme=true) 
+12:02:10.584
+Android
+Log
+ 11-28 11:02:02.089 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:db10e69c: onCancelled at PHASE_CLIENT_APPLY_ANIMATION 
+12:02:10.584
+Android
+Log
+ 11-28 11:02:02.449 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:9501ba95: onShown 
+12:02:10.584
+Android
+Debug
+ 11-28 11:02:02.846 6952 D/EGL_emulation: app_time_stats: avg=42.19ms min=11.65ms max=266.78ms count=16 
+12:02:10.584
+Android
+Debug
+ 11-28 11:02:03.849 6952 D/EGL_emulation: app_time_stats: avg=501.63ms min=501.18ms max=502.08ms count=2 
+12:02:10.584
+Android
+Debug
+ 11-28 11:02:04.864 6952 D/EGL_emulation: app_time_stats: avg=507.57ms min=499.44ms max=515.70ms count=2 
+12:02:10.584
+Android
+Debug
+ 11-28 11:02:06.363 6952 D/EGL_emulation: app_time_stats: avg=499.56ms min=494.04ms max=504.61ms count=3 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:07.378 6952 D/EGL_emulation: app_time_stats: avg=506.90ms min=494.16ms max=519.65ms count=2 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:08.383 6952 D/EGL_emulation: app_time_stats: avg=502.85ms min=501.87ms max=503.83ms count=2 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:09.402 6952 D/EGL_emulation: app_time_stats: avg=509.13ms min=495.49ms max=522.77ms count=2 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:10.893 6952 D/EGL_emulation: app_time_stats: avg=496.97ms min=494.79ms max=498.73ms count=3 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:11.919 6952 D/EGL_emulation: app_time_stats: avg=513.13ms min=503.67ms max=522.60ms count=2 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:13.434 6952 D/EGL_emulation: app_time_stats: avg=505.00ms min=494.24ms max=521.07ms count=3 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:14.929 6952 D/EGL_emulation: app_time_stats: avg=498.10ms min=496.08ms max=501.64ms count=3 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:15.951 6952 D/EGL_emulation: app_time_stats: avg=511.09ms min=501.88ms max=520.29ms count=2 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:17.443 6952 D/EGL_emulation: app_time_stats: avg=497.08ms min=491.75ms max=500.09ms count=3 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:18.460 6952 D/EGL_emulation: app_time_stats: avg=508.50ms min=496.25ms max=520.75ms count=2 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:19.483 6952 D/EGL_emulation: app_time_stats: avg=511.24ms min=497.92ms max=524.57ms count=2 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:20.483 6952 D/EGL_emulation: app_time_stats: avg=500.20ms min=498.44ms max=501.95ms count=2 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:21.983 6952 D/EGL_emulation: app_time_stats: avg=499.89ms min=492.59ms max=505.27ms count=3 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:23.010 6952 D/EGL_emulation: app_time_stats: avg=513.30ms min=509.44ms max=517.16ms count=2 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:24.496 6952 D/EGL_emulation: app_time_stats: avg=495.52ms min=489.36ms max=503.02ms count=3 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:25.515 6952 D/EGL_emulation: app_time_stats: avg=509.22ms min=501.27ms max=517.16ms count=2 
+12:02:30.370
+Android
+Debug
+ 11-28 11:02:27.016 6952 D/EGL_emulation: app_time_stats: avg=500.10ms min=499.23ms max=500.97ms count=3 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:28.032 6952 D/EGL_emulation: app_time_stats: avg=508.07ms min=497.12ms max=519.02ms count=2 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:29.033 6952 D/EGL_emulation: app_time_stats: avg=500.25ms min=499.04ms max=501.46ms count=2 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:30.048 6952 D/EGL_emulation: app_time_stats: avg=507.66ms min=498.14ms max=517.18ms count=2 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:31.049 6952 D/EGL_emulation: app_time_stats: avg=499.97ms min=499.53ms max=500.42ms count=2 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:32.567 6952 D/EGL_emulation: app_time_stats: avg=506.15ms min=498.03ms max=519.68ms count=3 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:34.065 6952 D/EGL_emulation: app_time_stats: avg=499.22ms min=495.66ms max=501.94ms count=3 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:35.084 6952 D/EGL_emulation: app_time_stats: avg=509.26ms min=499.73ms max=518.79ms count=2 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:36.584 6952 D/EGL_emulation: app_time_stats: avg=499.90ms min=495.43ms max=506.37ms count=3 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:38.101 6952 D/EGL_emulation: app_time_stats: avg=505.73ms min=498.54ms max=520.04ms count=3 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:39.597 6952 D/EGL_emulation: app_time_stats: avg=498.61ms min=497.69ms max=499.74ms count=3 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:40.614 6952 D/EGL_emulation: app_time_stats: avg=508.38ms min=497.59ms max=519.17ms count=2 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:42.115 6952 D/EGL_emulation: app_time_stats: avg=500.40ms min=493.51ms max=505.45ms count=3 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:43.132 6952 D/EGL_emulation: app_time_stats: avg=508.29ms min=499.76ms max=516.82ms count=2 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:44.649 6952 D/EGL_emulation: app_time_stats: avg=505.44ms min=498.75ms max=517.07ms count=3 
+12:02:50.361
+Android
+Debug
+ 11-28 11:02:46.149 6952 D/EGL_emulation: app_time_stats: avg=499.94ms min=497.32ms max=501.54ms count=3 
+12:03:10.360
+Android
+Debug
+ 11-28 11:02:47.665 6952 D/EGL_emulation: app_time_stats: avg=505.25ms min=494.60ms max=520.63ms count=3 
+12:03:10.360
+Android
+Debug
+ 11-28 11:02:48.689 6952 D/EGL_emulation: app_time_stats: avg=512.03ms min=500.96ms max=523.09ms count=2 
+12:03:10.360
+Android
+Debug
+ 11-28 11:02:50.181 6952 D/EGL_emulation: app_time_stats: avg=497.09ms min=494.58ms max=498.43ms count=3 
+12:03:10.360
+Android
+Debug
+ 11-28 11:02:51.195 6952 D/EGL_emulation: app_time_stats: avg=507.13ms min=500.92ms max=513.35ms count=2 
+12:03:10.360
+Android
+Debug
+ 11-28 11:02:52.198 6952 D/EGL_emulation: app_time_stats: avg=501.24ms min=498.08ms max=504.39ms count=2 
+12:03:10.360
+Android
+Debug
+ 11-28 11:02:53.201 6952 D/EGL_emulation: app_time_stats: avg=501.59ms min=498.20ms max=504.98ms count=2 
+12:03:10.360
+Android
+Debug
+ 11-28 11:02:54.216 6952 D/EGL_emulation: app_time_stats: avg=507.35ms min=496.13ms max=518.57ms count=2 
+12:03:10.360
+Android
+Debug
+ 11-28 11:02:55.243 6952 D/EGL_emulation: app_time_stats: avg=72.12ms min=3.55ms max=402.75ms count=11 
+12:03:10.360
+Android
+Debug
+ 11-28 11:02:56.394 6952 D/EGL_emulation: app_time_stats: avg=48.96ms min=13.49ms max=108.66ms count=16 
+12:03:10.360
+Android
+Debug
+ 11-28 11:02:57.429 6952 D/EGL_emulation: app_time_stats: avg=195.56ms min=34.96ms max=501.51ms count=5 
+12:03:10.360
+Android
+Debug
+ 11-28 11:02:58.529 6952 D/EGL_emulation: app_time_stats: avg=117.81ms min=19.81ms max=530.28ms count=8 
+12:03:10.360
+Android
+Debug
+ 11-28 11:02:59.629 6952 D/EGL_emulation: app_time_stats: avg=83.79ms min=14.00ms max=171.16ms count=11 
+12:03:10.360
+Android
+Debug
+ 11-28 11:03:00.713 6952 D/EGL_emulation: app_time_stats: avg=88.00ms min=34.51ms max=226.02ms count=10 
+12:03:10.360
+Android
+Debug
+ 11-28 11:03:01.787 6952 D/EGL_emulation: app_time_stats: avg=41.84ms min=13.52ms max=105.73ms count=16 
+12:03:10.360
+Android
+Debug
+ 11-28 11:03:02.872 6952 D/EGL_emulation: app_time_stats: avg=97.96ms min=27.76ms max=207.49ms count=10 
+12:03:10.360
+Android
+Debug
+ 11-28 11:03:03.885 6952 D/EGL_emulation: app_time_stats: avg=237.15ms min=35.41ms max=507.50ms count=4 
+12:03:10.360
+Android
+Debug
+ 11-28 11:03:05.079 6952 D/EGL_emulation: app_time_stats: avg=78.02ms min=16.05ms max=273.37ms count=12 
+12:03:10.360
+Android
+Log
+ 11-28 11:03:06.066 6952 I/.nexusai.nx7k2q: Compiler allocated 4740KB to compile java.lang.Object com.example.ui.viewmodel.WorkspaceViewModel$submitPrompt$2.invokeSuspend(java.lang.Object) 
+12:03:10.360
+Android
+Debug
+ 11-28 11:03:06.114 6952 D/EGL_emulation: app_time_stats: avg=113.78ms min=22.05ms max=502.27ms count=8 
+12:03:10.360
+Android
+Log
+ 11-28 11:03:06.800 6952 I/.nexusai.nx7k2q: Background concurrent mark compact GC freed 7800KB AllocSpace bytes, 4(116KB) LOS objects, 49% free, 11MB/23MB, paused 598us,931us total 185.594ms 
+12:03:10.360
+Android
+Warning
+ 11-28 11:03:06.937 6952 W/GenerativeModel: Error getting Auth token 
+com.google.firebase.internal.api.FirebaseNoSignedInUserException: Please sign in before trying to get a token.
+at com.google.android.gms.internal.firebase-auth-api.zzaib.zza(com.google.firebase:firebase-auth@@25.0.0:6)
+at com.google.firebase.auth.FirebaseAuth.zzb(com.google.firebase:firebase-auth@@25.0.0:2)
+at com.google.firebase.auth.FirebaseAuth.getAccessToken(com.google.firebase:firebase-auth@@25.0.0:1)
+at com.google.firebase.auth.zzag.getAccessToken(com.google.firebase:firebase-auth@@25.0.0:2)
+at com.google.firebase.ai.common.AppCheckHeaderProvider.generateHeaders(AppCheckHeaderProvider.kt:62)
+at com.google.firebase.ai.common.APIController$extractHeaders$2.invokeSuspend(APIController.kt:294)
+at com.google.firebase.ai.common.APIController$extractHeaders$2.invoke(Unknown Source:8)
+at com.google.firebase.ai.common.APIController$extractHeaders$2.invoke(Unknown Source:4)
+at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndspatched(Undispatched.kt:66)
+at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturnIgnoreTimeout(Undispatched.kt:50)
+at kotlinx.coroutines.TimeoutKt.setupTimeout(Timeout.kt:149)
+at kotlinx.coroutines.TimeoutKt.withTimeout(Timeout.kt:44)
+at kotlinx.coroutines.TimeoutKt.withTimeout-KLykuaI(Timeout.kt:72)
+at com.google.firebase.ai.common.APIController.extractHeaders(APIController.kt:294)
+at com.google.firebase.ai.common.APIController.applyHeaderProvider(APIController.kt:286)
+at com.google.firebase.ai.common.APIController.access$applyHeaderProvider(APIController.kt:111)
+at com.google.firebase.ai.common.APIController$generateContentStream$$inlined$postStream$1$1.invokeSuspend(APIController.kt:334)
+at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+at kotlinx.coroutines.EventLoop.processUnconfinedEvent(EventLoop.common.kt:65)
+at kotlinx.coroutines.internal.DispatchedContinuationKt.resumeCancellableWith(DispatchedContinuation.kt:383)
+at kotlinx.coroutines.intrinsics.CancellableKt.startCoroutineCancellable(Cancellable.kt:26)
+at kotlinx.coroutines.CoroutineStart.invoke(CoroutineStart.kt:358)
+at kotlinx.coroutines.AbstractCoroutine.start(AbstractCoroutine.kt:134)
+at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch(Builders.common.kt:53)
+at kotlinx.coroutines.BuildersKt.launch(Unknown Source:1)
+at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch$default(Builders.common.kt:44)
+at kotlinx.coroutines.BuildersKt.launch$default(Unknown Source:1)
+at com.example.ui.viewmodel.WorkspaceViewModel.submitPrompt(WorkspaceViewModel.kt:482)
+at com.example.ui.screens.NexusMainScaffoldKt.AuthenticatedNexusApp$lambda$21$4$2$0$1$4$0(NexusMainScaffold.kt:366)
+at com.example.ui.screens.NexusMainScaffoldKt.$r8$lambda$qDtSpE9qp3VaIcxYP0GtP3y527E(Unknown Source:0)
+at com.example.ui.screens.NexusMainScaffoldKt$$ExternalSyntheticLambda43.invoke(D8$$SyntheticClass:0)
+at com.example.ui.screens.ResearchScreenKt.ResearchScreen$lambda$23$0$6$0$2$1$0(ResearchScreen.kt:915)
+at com.example.ui.screens.ResearchScreenKt.$r8$lambda$TgkehUqEOaFdBMnBdv04CvKrZ3k(Unknown Source:0)
+at com.example.ui.screens.ResearchScreenKt$$ExternalSyntheticLambda57.invoke(D8$$SyntheticClass:0)
+at androidx.compose.foundation.ClickableNode$clickPointerInput$3.invoke-k-4lQ0M(Clickable.kt:639)
+at androidx.compose.foundation.ClickableNode$clickPointerInput$3.invoke(Clickable.kt:633)
+at androidx.compose.foundation.gestures.TapGestureDetectorKt$detectTapAndPress$2$1.invokeSuspend(TapGestureDetector.kt:255)
+at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+at kotlinx.coroutines.DispatchedTaskKt.resume(DispatchedTask.kt:163)
+at kotlinx.coroutines.DispatchedTaskKt.dispatch(DispatchedTask.kt:152)
+at kotlinx.coroutines.CancellableContinuationImpl.dispatchResume(CancellableContinuationImpl.kt:470)
+at kotlinx.coroutines.CancellableContinuationImpl.resumeImpl$kotlinx_coroutines_core(CancellableContinuationImpl.kt:504)
+at kotlinx.coroutines.CancellableContinuationImpl.resumeImpl$kotlinx_coroutines_core$default(CancellableContinuationImpl.kt:493)
+at kotlinx.coroutines.CancellableContinuationImpl.resumeWith(CancellableContinuationImpl.kt:359)
+at androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine.offerPointerEvent(SuspendingPointerInputFilter.kt:719)
+at androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.dispatchPointerEvent(SuspendingPointerInputFilter.kt:598)
+at androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.onPointerEvent-H0pRuoY(SuspendingPointerInputFilter.kt:620)
+at androidx.compose.foundation.AbstractClickableNode.onPointerEvent-H0pRuoY(Clickable.kt:1044)
+at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:387)
+at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:373)
+at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:373)
+at androidx.compose.ui.input.pointer.NodeParent.dispatchMainEventPass(HitPathTracker.kt:229)
+at androidx.compose.ui.input.pointer.HitPathTracker.dispatchChanges(HitPathTracker.kt:144)
+at androidx.compose.ui.input.pointer.PointerInputEventProcessor.process-BIzXfog(PointerInputEventProcessor.kt:120)
+at androidx.compose.ui.platform.AndroidComposeView.sendMotionEvent-8iAsVTc(AndroidComposeView.android.kt:1999)
+at androidx.compose.ui.platform.AndroidComposeView.handleMotionEvent-8iAsVTc(AndroidComposeView.android.kt:1950)
+at androidx.compose.ui.platform.AndroidComposeView.dispatchTouchEvent(AndroidComposeView.android.kt:1834)
+at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3122)
+at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2803)
+at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3122)
+at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2803)
+at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3122)
+at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2803)
+at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3122)
+at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2803)
+at com.android.internal.policy.DecorView.superDispatchTouchEvent(DecorView.java:458)
+at com.android.internal.policy.PhoneWindow.superDispatchTouchEvent(PhoneWindow.java:1980)
+at android.app.Activity.dispatchTouchEvent(Activity.java:4533)
+at com.android.internal.policy.DecorView.dispatchTouchEvent(DecorView.java:416)
+at android.view.View.dispatchPointerEvent(View.java:16729)
+at android.view.ViewRootImpl$ViewPostImeInputStage.processPointerEvent(ViewRootImpl.java:7947)
+at android.view.ViewRootImpl$ViewPostImeInputStage.onProcess(ViewRootImpl.java:7710)
+at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7106)
+at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7163)
+at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:7129)
+at android.view.ViewRootImpl$AsyncInputStage.forward(ViewRootImpl.java:7295)
+at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:7137)
+at android.view.ViewRootImpl$AsyncInputStage.apply(ViewRootImpl.java:7352)
+at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7110)
+at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7163)
+at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:7129)
+at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:7137)
+at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7110)
+at android.view.ViewRootImpl.deliverInputEvent(ViewRootImpl.java:10214)
+at android.view.ViewRootImpl.doProcessInputEvents(ViewRootImpl.java:10165)
+at android.view.ViewRootImpl.enqueueInputEvent(ViewRootImpl.java:10134)
+at android.view.ViewRootImpl$WindowInputEventReceiver.onInputEvent(ViewRootImpl.java:10356)
+at android.view.InputEventReceiver.dispatchInputEvent(InputEventReceiver.java:295)
+at android.os.MessageQueue.nativePollOnce(Native Method)
+at android.os.MessageQueue.next(MessageQueue.java:346)
+at android.os.Looper.loopOnce(Looper.java:189)
+at android.os.Looper.loop(Looper.java:317)
+at android.app.ActivityThread.main(ActivityThread.java:8705)
+at java.lang.reflect.Method.invoke(Native Method)
+at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886) 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:07.118 6952 D/EGL_emulation: app_time_stats: avg=24.65ms min=1.89ms max=47.92ms count=20 
+12:03:30.397
+Android
+Log
+ 11-28 11:03:07.143 6952 I/Choreographer: Skipped 67 frames!  The application may be doing too much work on its main thread. 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:07.289 6952 D/TrafficStats: tagSocket(125) with statsTag=0xffffffff, statsUid=-1 
+12:03:30.397
+Android
+Log
+ 11-28 11:03:07.364 6952 I/HWUI    : Davey! duration=1246ms; Flags=0, FrameTimelineVsyncId=61814, IntendedVsync=1154115745960, Vsync=1155232412582, InputEventId=-359589618, HandleInputStart=1155241430966, AnimationStart=1155241433424, PerformTraversalsStart=1155275991091, DrawStart=1155279107299, FrameDeadline=1155365745910, FrameInterval=1155235335174, FrameStartTime=16666666, SyncQueued=1155323181966, SyncStart=1155364398799, IssueDrawCommandsStart=1155372427466, SwapBuffers=1155390679924, FrameCompleted=1155403342258, DequeueBufferDuration=1250, QueueBufferDuration=229875, GpuCompleted=1155403342258, SwapBuffersCompleted=1155391361216, DisplayPresentTime=0, CommandSubmissionCompleted=1155390679924,  
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:07.778 6952 D/InsetsController: show(ime(), fromIme=true) 
+12:03:30.397
+Android
+Log
+ 11-28 11:03:07.782 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:21768d5d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:08.147 6952 D/EGL_emulation: app_time_stats: avg=28.11ms min=12.24ms max=53.92ms count=19 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:09.161 6952 D/EGL_emulation: app_time_stats: avg=34.40ms min=1.47ms max=71.90ms count=18 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:10.197 6952 D/EGL_emulation: app_time_stats: avg=23.72ms min=10.73ms max=36.22ms count=21 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:11.277 6952 D/EGL_emulation: app_time_stats: avg=26.32ms min=13.18ms max=36.67ms count=21 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:12.359 6952 D/EGL_emulation: app_time_stats: avg=24.08ms min=6.42ms max=39.96ms count=21 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:13.398 6952 D/EGL_emulation: app_time_stats: avg=26.09ms min=7.32ms max=53.82ms count=20 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:14.427 6952 D/EGL_emulation: app_time_stats: avg=24.51ms min=11.14ms max=40.48ms count=20 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:15.475 6952 D/EGL_emulation: app_time_stats: avg=32.07ms min=1.55ms max=93.08ms count=19 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:16.535 6952 D/EGL_emulation: app_time_stats: avg=29.51ms min=1.46ms max=53.01ms count=21 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:17.538 6952 D/EGL_emulation: app_time_stats: avg=36.59ms min=13.03ms max=75.70ms count=18 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:18.543 6952 D/EGL_emulation: app_time_stats: avg=39.71ms min=12.18ms max=96.18ms count=17 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:19.926 6952 D/EGL_emulation: app_time_stats: avg=155.87ms min=12.83ms max=499.31ms count=8 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:20.928 6952 D/EGL_emulation: app_time_stats: avg=500.87ms min=494.91ms max=506.83ms count=2 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:21.933 6952 D/EGL_emulation: app_time_stats: avg=502.59ms min=500.37ms max=504.81ms count=2 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:22.946 6952 D/EGL_emulation: app_time_stats: avg=505.24ms min=491.62ms max=518.85ms count=2 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:23.952 6952 D/EGL_emulation: app_time_stats: avg=502.81ms min=498.33ms max=507.29ms count=2 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:24.953 6952 D/EGL_emulation: app_time_stats: avg=500.70ms min=493.61ms max=507.79ms count=2 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:25.965 6952 D/EGL_emulation: app_time_stats: avg=505.84ms min=491.11ms max=520.57ms count=2 
+12:03:30.397
+Android
+Debug
+ 11-28 11:03:26.969 6952 D/EGL_emulation: app_time_stats: avg=502.11ms min=500.97ms max=503.26ms count=2 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:28.465 6952 D/EGL_emulation: app_time_stats: avg=498.61ms min=493.12ms max=506.40ms count=3 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:29.486 6952 D/EGL_emulation: app_time_stats: avg=510.08ms min=500.49ms max=519.68ms count=2 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:30.982 6952 D/EGL_emulation: app_time_stats: avg=498.82ms min=496.70ms max=500.72ms count=3 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:31.982 6952 D/EGL_emulation: app_time_stats: avg=499.81ms min=499.37ms max=500.24ms count=2 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:32.998 6952 D/EGL_emulation: app_time_stats: avg=507.86ms min=499.60ms max=516.12ms count=2 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:34.001 6952 D/EGL_emulation: app_time_stats: avg=500.99ms min=500.92ms max=501.06ms count=2 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:35.519 6952 D/EGL_emulation: app_time_stats: avg=505.92ms min=497.56ms max=521.22ms count=3 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:37.016 6952 D/EGL_emulation: app_time_stats: avg=499.04ms min=490.99ms max=506.11ms count=3 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:38.016 6952 D/EGL_emulation: app_time_stats: avg=500.14ms min=499.33ms max=500.96ms count=2 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:39.033 6952 D/EGL_emulation: app_time_stats: avg=508.25ms min=500.55ms max=515.95ms count=2 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:40.533 6952 D/EGL_emulation: app_time_stats: avg=500.07ms min=499.26ms max=500.56ms count=3 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:41.551 6952 D/EGL_emulation: app_time_stats: avg=508.72ms min=498.45ms max=518.99ms count=2 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:43.046 6952 D/EGL_emulation: app_time_stats: avg=498.18ms min=494.60ms max=503.28ms count=3 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:44.049 6952 D/EGL_emulation: app_time_stats: avg=501.54ms min=497.80ms max=505.28ms count=2 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:45.067 6952 D/EGL_emulation: app_time_stats: avg=509.08ms min=500.97ms max=517.19ms count=2 
+12:03:50.364
+Android
+Debug
+ 11-28 11:03:46.069 6952 D/EGL_emulation: app_time_stats: avg=500.97ms min=498.14ms max=503.79ms count=2 
+12:04:10.425
+Android
+Debug
+ 11-28 11:03:47.563 6952 D/EGL_emulation: app_time_stats: avg=497.63ms min=495.57ms max=501.00ms count=3 
+12:04:10.425
+Android
+Debug
+ 11-28 11:03:48.583 6952 D/EGL_emulation: app_time_stats: avg=509.85ms min=503.07ms max=516.64ms count=2 
+12:04:10.425
+Android
+Debug
+ 11-28 11:03:50.081 6952 D/EGL_emulation: app_time_stats: avg=499.42ms min=498.65ms max=500.60ms count=3 
+12:04:10.425
+Android
+Debug
+ 11-28 11:03:51.094 6952 D/EGL_emulation: app_time_stats: avg=506.30ms min=493.12ms max=519.48ms count=2 
+12:04:10.425
+Android
+Debug
+ 11-28 11:03:52.101 6952 D/EGL_emulation: app_time_stats: avg=503.58ms min=502.13ms max=505.04ms count=2 
+12:04:10.425
+Android
+Debug
+ 11-28 11:03:53.113 6952 D/EGL_emulation: app_time_stats: avg=505.98ms min=497.33ms max=514.64ms count=2 
+12:04:10.425
+Android
+Debug
+ 11-28 11:03:54.115 6952 D/EGL_emulation: app_time_stats: avg=500.63ms min=500.46ms max=500.80ms count=2 
+12:04:10.425
+Android
+Debug
+ 11-28 11:03:55.115 6952 D/EGL_emulation: app_time_stats: avg=500.04ms min=496.93ms max=503.14ms count=2 
+12:04:10.425
+Android
+Debug
+ 11-28 11:03:56.617 6952 D/EGL_emulation: app_time_stats: avg=500.56ms min=496.43ms max=502.93ms count=3 
+12:04:10.425
+Android
+Debug
+ 11-28 11:03:57.629 6952 D/EGL_emulation: app_time_stats: avg=506.17ms min=493.54ms max=518.81ms count=2 
+12:04:10.425
+Android
+Debug
+ 11-28 11:03:58.635 6952 D/EGL_emulation: app_time_stats: avg=502.48ms min=501.80ms max=503.16ms count=2 
+12:04:10.425
+Android
+Debug
+ 11-28 11:03:59.649 6952 D/EGL_emulation: app_time_stats: avg=506.97ms min=498.44ms max=515.51ms count=2 
+12:04:10.425
+Android
+Debug
+ 11-28 11:04:01.148 6952 D/EGL_emulation: app_time_stats: avg=499.87ms min=495.09ms max=504.06ms count=3 
+12:04:10.425
+Android
+Debug
+ 11-28 11:04:02.149 6952 D/EGL_emulation: app_time_stats: avg=500.11ms min=499.15ms max=501.07ms count=2 
+12:04:10.425
+Android
+Debug
+ 11-28 11:04:03.667 6952 D/EGL_emulation: app_time_stats: avg=505.93ms min=499.08ms max=519.11ms count=3 
+12:04:10.425
+Android
+Debug
+ 11-28 11:04:05.168 6952 D/EGL_emulation: app_time_stats: avg=500.44ms min=498.75ms max=503.60ms count=3 
+12:04:10.425
+Android
+Debug
+ 11-28 11:04:06.683 6952 D/EGL_emulation: app_time_stats: avg=504.80ms min=494.66ms max=521.68ms count=3 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:07.683 6952 D/EGL_emulation: app_time_stats: avg=499.96ms min=497.92ms max=502.01ms count=2 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:09.199 6952 D/EGL_emulation: app_time_stats: avg=505.46ms min=498.85ms max=518.63ms count=3 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:10.202 6952 D/EGL_emulation: app_time_stats: avg=500.95ms min=499.96ms max=501.94ms count=2 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:11.702 6952 D/EGL_emulation: app_time_stats: avg=499.99ms min=496.76ms max=503.37ms count=3 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:12.715 6952 D/EGL_emulation: app_time_stats: avg=506.79ms min=498.75ms max=514.82ms count=2 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:14.217 6952 D/EGL_emulation: app_time_stats: avg=500.49ms min=498.94ms max=502.91ms count=3 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:15.233 6952 D/EGL_emulation: app_time_stats: avg=507.82ms min=498.45ms max=517.18ms count=2 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:16.731 6952 D/EGL_emulation: app_time_stats: avg=499.24ms min=497.52ms max=502.14ms count=3 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:17.746 6952 D/EGL_emulation: app_time_stats: avg=507.62ms min=491.24ms max=524.00ms count=2 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:18.750 6952 D/EGL_emulation: app_time_stats: avg=502.02ms min=496.55ms max=507.48ms count=2 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:20.269 6952 D/EGL_emulation: app_time_stats: avg=506.26ms min=497.45ms max=521.56ms count=3 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:21.781 6952 D/EGL_emulation: app_time_stats: avg=504.02ms min=495.13ms max=521.53ms count=3 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:22.783 6952 D/EGL_emulation: app_time_stats: avg=500.91ms min=500.85ms max=500.98ms count=2 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:24.300 6952 D/EGL_emulation: app_time_stats: avg=505.49ms min=498.61ms max=517.48ms count=3 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:25.799 6952 D/EGL_emulation: app_time_stats: avg=499.74ms min=497.47ms max=502.30ms count=3 
+12:04:30.364
+Android
+Debug
+ 11-28 11:04:26.817 6952 D/EGL_emulation: app_time_stats: avg=509.00ms min=499.05ms max=518.95ms count=2 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:28.316 6952 D/EGL_emulation: app_time_stats: avg=499.18ms min=496.58ms max=503.83ms count=3 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:29.335 6952 D/EGL_emulation: app_time_stats: avg=509.48ms min=499.47ms max=519.49ms count=2 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:30.833 6952 D/EGL_emulation: app_time_stats: avg=499.33ms min=498.31ms max=500.15ms count=3 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:31.850 6952 D/EGL_emulation: app_time_stats: avg=508.18ms min=498.88ms max=517.47ms count=2 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:32.851 6952 D/EGL_emulation: app_time_stats: avg=500.43ms min=499.54ms max=501.32ms count=2 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:33.866 6952 D/EGL_emulation: app_time_stats: avg=507.42ms min=498.17ms max=516.68ms count=2 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:34.866 6952 D/EGL_emulation: app_time_stats: avg=500.08ms min=497.39ms max=502.78ms count=2 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:36.365 6952 D/EGL_emulation: app_time_stats: avg=499.57ms min=498.75ms max=500.37ms count=3 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:37.385 6952 D/EGL_emulation: app_time_stats: avg=509.84ms min=501.14ms max=518.53ms count=2 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:38.877 6952 D/EGL_emulation: app_time_stats: avg=497.30ms min=493.18ms max=504.41ms count=3 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:39.900 6952 D/EGL_emulation: app_time_stats: avg=511.30ms min=507.53ms max=515.08ms count=2 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:41.399 6952 D/EGL_emulation: app_time_stats: avg=499.81ms min=496.01ms max=502.78ms count=3 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:42.918 6952 D/EGL_emulation: app_time_stats: avg=506.09ms min=496.79ms max=519.99ms count=3 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:44.415 6952 D/EGL_emulation: app_time_stats: avg=498.69ms min=497.03ms max=501.50ms count=3 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:45.417 6952 D/EGL_emulation: app_time_stats: avg=501.06ms min=500.99ms max=501.13ms count=2 
+12:04:50.424
+Android
+Debug
+ 11-28 11:04:46.434 6952 D/EGL_emulation: app_time_stats: avg=508.39ms min=497.59ms max=519.19ms count=2 
+12:05:10.362
+Android
+Debug
+ 11-28 11:04:47.937 6952 D/EGL_emulation: app_time_stats: avg=500.79ms min=494.03ms max=506.14ms count=3 
+12:05:10.362
+Android
+Debug
+ 11-28 11:04:48.951 6952 D/EGL_emulation: app_time_stats: avg=507.12ms min=494.26ms max=519.98ms count=2 
+12:05:10.362
+Android
+Debug
+ 11-28 11:04:50.449 6952 D/EGL_emulation: app_time_stats: avg=499.11ms min=495.34ms max=501.23ms count=3 
+12:05:10.362
+Android
+Debug
+ 11-28 11:04:51.450 6952 D/EGL_emulation: app_time_stats: avg=500.68ms min=497.34ms max=504.03ms count=2 
+12:05:10.362
+Android
+Debug
+ 11-28 11:04:52.470 6952 D/EGL_emulation: app_time_stats: avg=509.56ms min=504.60ms max=514.51ms count=2 
+12:05:10.362
+Android
+Debug
+ 11-28 11:04:53.966 6952 D/EGL_emulation: app_time_stats: avg=498.61ms min=495.99ms max=500.05ms count=3 
+12:05:10.362
+Android
+Debug
+ 11-28 11:04:54.978 6952 D/EGL_emulation: app_time_stats: avg=505.95ms min=493.04ms max=518.86ms count=2 
+12:05:10.362
+Android
+Debug
+ 11-28 11:04:55.983 6952 D/EGL_emulation: app_time_stats: avg=502.48ms min=497.65ms max=507.31ms count=2 
+12:05:10.362
+Android
+Debug
+ 11-28 11:04:57.500 6952 D/EGL_emulation: app_time_stats: avg=505.62ms min=498.76ms max=518.56ms count=3 
+12:05:10.362
+Android
+Debug
+ 11-28 11:04:59.000 6952 D/EGL_emulation: app_time_stats: avg=499.71ms min=497.03ms max=501.34ms count=3 
+12:05:10.362
+Android
+Debug
+ 11-28 11:05:00.512 6952 D/EGL_emulation: app_time_stats: avg=503.83ms min=498.64ms max=513.12ms count=3 
+12:05:10.362
+Android
+Debug
+ 11-28 11:05:01.512 6952 D/EGL_emulation: app_time_stats: avg=500.09ms min=497.76ms max=502.42ms count=2 
+12:05:10.362
+Android
+Debug
+ 11-28 11:05:02.515 6952 D/EGL_emulation: app_time_stats: avg=501.39ms min=500.04ms max=502.74ms count=2 
+12:05:10.362
+Android
+Debug
+ 11-28 11:05:03.534 6952 D/EGL_emulation: app_time_stats: avg=509.45ms min=498.90ms max=520.01ms count=2 
+12:05:10.362
+Android
+Debug
+ 11-28 11:05:05.032 6952 D/EGL_emulation: app_time_stats: avg=499.02ms min=496.71ms max=502.42ms count=3 
+12:05:10.362
+Android
+Debug
+ 11-28 11:05:06.552 6952 D/EGL_emulation: app_time_stats: avg=506.64ms min=495.87ms max=525.46ms count=3 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:08.050 6952 D/EGL_emulation: app_time_stats: avg=499.51ms min=497.22ms max=501.98ms count=3 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:09.069 6952 D/EGL_emulation: app_time_stats: avg=509.21ms min=498.73ms max=519.69ms count=2 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:10.568 6952 D/EGL_emulation: app_time_stats: avg=499.24ms min=495.69ms max=501.57ms count=3 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:12.065 6952 D/EGL_emulation: app_time_stats: avg=499.02ms min=497.85ms max=499.96ms count=3 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:13.084 6952 D/EGL_emulation: app_time_stats: avg=509.54ms min=502.73ms max=516.35ms count=2 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:14.085 6952 D/EGL_emulation: app_time_stats: avg=500.35ms min=497.85ms max=502.85ms count=2 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:15.602 6952 D/EGL_emulation: app_time_stats: avg=505.74ms min=495.93ms max=521.24ms count=3 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:17.098 6952 D/EGL_emulation: app_time_stats: avg=498.59ms min=496.97ms max=501.48ms count=3 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:18.117 6952 D/EGL_emulation: app_time_stats: avg=509.12ms min=501.12ms max=517.13ms count=2 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:19.610 6952 D/EGL_emulation: app_time_stats: avg=497.73ms min=495.26ms max=499.66ms count=3 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:20.613 6952 D/EGL_emulation: app_time_stats: avg=501.30ms min=497.69ms max=504.90ms count=2 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:21.633 6952 D/EGL_emulation: app_time_stats: avg=510.10ms min=496.37ms max=523.82ms count=2 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:22.635 6952 D/EGL_emulation: app_time_stats: avg=500.72ms min=500.57ms max=500.87ms count=2 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:24.151 6952 D/EGL_emulation: app_time_stats: avg=505.44ms min=496.83ms max=519.63ms count=3 
+12:05:30.400
+Android
+Debug
+ 11-28 11:05:25.650 6952 D/EGL_emulation: app_time_stats: avg=499.50ms min=493.11ms max=506.45ms count=3 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:27.144 6952 D/EGL_emulation: app_time_stats: avg=498.02ms min=495.96ms max=499.34ms count=3 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:28.163 6952 D/EGL_emulation: app_time_stats: avg=509.08ms min=495.97ms max=522.19ms count=2 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:29.165 6952 D/EGL_emulation: app_time_stats: avg=501.16ms min=497.79ms max=504.54ms count=2 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:30.183 6952 D/EGL_emulation: app_time_stats: avg=508.77ms min=494.17ms max=523.37ms count=2 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:31.681 6952 D/EGL_emulation: app_time_stats: avg=499.51ms min=498.80ms max=500.29ms count=3 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:32.703 6952 D/EGL_emulation: app_time_stats: avg=510.67ms min=499.41ms max=521.93ms count=2 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:34.200 6952 D/EGL_emulation: app_time_stats: avg=498.91ms min=496.36ms max=502.28ms count=3 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:35.202 6952 D/EGL_emulation: app_time_stats: avg=500.68ms min=500.15ms max=501.20ms count=2 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:36.715 6952 D/EGL_emulation: app_time_stats: avg=504.39ms min=494.02ms max=520.50ms count=3 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:37.722 6952 D/EGL_emulation: app_time_stats: avg=503.13ms min=498.78ms max=507.48ms count=2 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:39.212 6952 D/EGL_emulation: app_time_stats: avg=496.89ms min=493.30ms max=501.46ms count=3 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:40.233 6952 D/EGL_emulation: app_time_stats: avg=510.44ms min=497.87ms max=523.01ms count=2 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:41.732 6952 D/EGL_emulation: app_time_stats: avg=499.47ms min=498.59ms max=499.96ms count=3 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:42.756 6952 D/EGL_emulation: app_time_stats: avg=511.60ms min=508.28ms max=514.93ms count=2 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:44.247 6952 D/EGL_emulation: app_time_stats: avg=497.25ms min=493.40ms max=499.45ms count=3 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:45.270 6952 D/EGL_emulation: app_time_stats: avg=511.14ms min=503.15ms max=519.13ms count=2 
+12:05:50.365
+Android
+Debug
+ 11-28 11:05:46.766 6952 D/EGL_emulation: app_time_stats: avg=498.55ms min=496.87ms max=501.03ms count=3 
+12:06:10.378
+Android
+Debug
+ 11-28 11:05:47.767 6952 D/EGL_emulation: app_time_stats: avg=500.67ms min=495.96ms max=505.39ms count=2 
+12:06:10.378
+Android
+Debug
+ 11-28 11:05:48.782 6952 D/EGL_emulation: app_time_stats: avg=507.29ms min=499.80ms max=514.79ms count=2 
+12:06:10.378
+Android
+Debug
+ 11-28 11:05:49.783 6952 D/EGL_emulation: app_time_stats: avg=500.43ms min=499.36ms max=501.49ms count=2 
+12:06:10.378
+Android
+Debug
+ 11-28 11:05:51.277 6952 D/EGL_emulation: app_time_stats: avg=497.97ms min=493.92ms max=502.43ms count=3 
+12:06:10.378
+Android
+Debug
+ 11-28 11:05:52.281 6952 D/EGL_emulation: app_time_stats: avg=502.01ms min=501.15ms max=502.86ms count=2 
+12:06:10.378
+Android
+Debug
+ 11-28 11:05:53.297 6952 D/EGL_emulation: app_time_stats: avg=508.12ms min=502.32ms max=513.92ms count=2 
+12:06:10.378
+Android
+Debug
+ 11-28 11:05:54.299 6952 D/EGL_emulation: app_time_stats: avg=500.70ms min=494.64ms max=506.77ms count=2 
+12:06:10.378
+Android
+Debug
+ 11-28 11:05:55.799 6952 D/EGL_emulation: app_time_stats: avg=499.82ms min=498.11ms max=501.04ms count=3 
+12:06:10.378
+Android
+Debug
+ 11-28 11:05:56.816 6952 D/EGL_emulation: app_time_stats: avg=508.82ms min=494.25ms max=523.39ms count=2 
+12:06:10.378
+Android
+Debug
+ 11-28 11:05:58.315 6952 D/EGL_emulation: app_time_stats: avg=499.51ms min=498.04ms max=502.20ms count=3 
+12:06:10.378
+Android
+Debug
+ 11-28 11:05:59.816 6952 D/EGL_emulation: app_time_stats: avg=500.20ms min=495.97ms max=502.45ms count=3 
+12:06:10.378
+Android
+Debug
+ 11-28 11:06:00.836 6952 D/EGL_emulation: app_time_stats: avg=509.88ms min=496.13ms max=523.62ms count=2 
+12:06:10.378
+Android
+Debug
+ 11-28 11:06:02.338 6952 D/EGL_emulation: app_time_stats: avg=500.57ms min=491.23ms max=505.65ms count=3 
+12:06:10.378
+Android
+Debug
+ 11-28 11:06:03.851 6952 D/EGL_emulation: app_time_stats: avg=504.46ms min=494.87ms max=521.04ms count=3 
+12:06:10.378
+Android
+Debug
+ 11-28 11:06:05.348 6952 D/EGL_emulation: app_time_stats: avg=498.66ms min=498.02ms max=499.72ms count=3 
+12:06:10.378
+Android
+Debug
+ 11-28 11:06:06.367 6952 D/EGL_emulation: app_time_stats: avg=509.48ms min=501.37ms max=517.59ms count=2 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:07.865 6952 D/EGL_emulation: app_time_stats: avg=499.31ms min=495.77ms max=504.10ms count=3 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:09.365 6952 D/EGL_emulation: app_time_stats: avg=499.83ms min=499.33ms max=500.36ms count=3 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:10.381 6952 D/EGL_emulation: app_time_stats: avg=508.14ms min=499.40ms max=516.88ms count=2 
+12:06:30.363
+Android
+Warning
+ 11-28 11:06:10.862 6952 W/WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+Set 'android:enableOnBackInvokedCallback="true"' in the application manifest. 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:10.891 6952 I/.nexusai.nx7k2q: Compiler allocated 7629KB to compile void com.example.ui.components.IntegratedCodeStudioKt.IntegratedCodeWorkspace(com.example.ui.viewmodel.CodeStudioUiState, com.example.ui.components.IntegratedCodeTab, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int, int) 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:10.989 6952 I/WebViewFactory: Loading com.google.android.webview version 124.0.6367.219 (code 636771932) 
+12:06:30.363
+Android
+Warning
+ 11-28 11:06:10.998 6952 W/ResourcesManager: Found a null ResourcesImpl, skipped. 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:11.025 6952 V/ResourcesManager: The following library key has been added: ResourcesKey{ mHash=65408ef2 mResDir=null mSplitDirs=[] mOverlayDirs=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk,/data/resource-cache/com.android.systemui-neutral-8PXX.frro,/data/resource-cache/com.android.systemui-accent-FkFa.frro,/data/resource-cache/com.android.systemui-dynamic-a6UY.frro] mLibDirs=[/data/app/~~s6dnLnuVo4ZhHJdVR2g-yQ==/com.google.android.webview-S-j8Z1Mp5PyfPgrGCyJ-bw==/WebViewGoogle.apk,/data/app/~~0mRCM1HA44FlBjQSjB2LaA==/com.google.android.trichromelibrary_636771932-1Z2_lg72lsKHZepivn4s6w==/TrichromeLibrary.apk,/system_ext/framework/androidx.window.extensions.jar] mDisplayId=0 mOverrideConfig=v35 mCompatInfo={420dpi always-compat} mLoaders=[]} 
+12:06:30.363
+Android
+Warning
+ 11-28 11:06:11.028 6952 W/ziparchive: Unable to open '/data/app/~~0mRCM1HA44FlBjQSjB2LaA==/com.google.android.trichromelibrary_636771932-1Z2_lg72lsKHZepivn4s6w==/TrichromeLibrary.dm': No such file or directory
+Unable to open '/data/app/~~0mRCM1HA44FlBjQSjB2LaA==/com.google.android.trichromelibrary_636771932-1Z2_lg72lsKHZepivn4s6w==/TrichromeLibrary.dm': No such file or directory 
+12:06:30.363
+Android
+Warning
+ 11-28 11:06:11.032 6952 W/.nexusai.nx7k2q: Entry not found 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:11.077 6952 D/nativeloader: Configuring clns-8 for other apk /data/app/~~0mRCM1HA44FlBjQSjB2LaA==/com.google.android.trichromelibrary_636771932-1Z2_lg72lsKHZepivn4s6w==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~s6dnLnuVo4ZhHJdVR2g-yQ==/com.google.android.webview-S-j8Z1Mp5PyfPgrGCyJ-bw==/lib/arm64:/data/app/~~s6dnLnuVo4ZhHJdVR2g-yQ==/com.google.android.webview-S-j8Z1Mp5PyfPgrGCyJ-bw==/WebViewGoogle.apk!/lib/arm64-v8a:/data/app/~~0mRCM1HA44FlBjQSjB2LaA==/com.google.android.trichromelibrary_636771932-1Z2_lg72lsKHZepivn4s6w==/TrichromeLibrary.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:11.080 6952 D/ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:11.082 6952 D/nativeloader: Configuring clns-9 for other apk /data/app/~~s6dnLnuVo4ZhHJdVR2g-yQ==/com.google.android.webview-S-j8Z1Mp5PyfPgrGCyJ-bw==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~s6dnLnuVo4ZhHJdVR2g-yQ==/com.google.android.webview-S-j8Z1Mp5PyfPgrGCyJ-bw==/lib/arm64:/data/app/~~s6dnLnuVo4ZhHJdVR2g-yQ==/com.google.android.webview-S-j8Z1Mp5PyfPgrGCyJ-bw==/WebViewGoogle.apk!/lib/arm64-v8a:/data/app/~~0mRCM1HA44FlBjQSjB2LaA==/com.google.android.trichromelibrary_636771932-1Z2_lg72lsKHZepivn4s6w==/TrichromeLibrary.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:11.101 6952 I/cr_WVCFactoryProvider: Loaded version=124.0.6367.219 minSdkVersion=29 isBundle=false multiprocess=true packageId=2 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:11.109 6952 D/nativeloader: Load /data/app/~~0mRCM1HA44FlBjQSjB2LaA==/com.google.android.trichromelibrary_636771932-1Z2_lg72lsKHZepivn4s6w==/TrichromeLibrary.apk!/lib/arm64-v8a/libmonochrome_64.so using ns clns-9 from class loader (caller=/data/app/~~s6dnLnuVo4ZhHJdVR2g-yQ==/com.google.android.webview-S-j8Z1Mp5PyfPgrGCyJ-bw==/WebViewGoogle.apk): ok 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:11.113 6952 D/nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~s6dnLnuVo4ZhHJdVR2g-yQ==/com.google.android.webview-S-j8Z1Mp5PyfPgrGCyJ-bw==/WebViewGoogle.apk): ok 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:11.153 6952 I/chromium: [1128/030611.153193:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2) 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:11.153 6952 I/chromium: [1128/030611.153579:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2) 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:11.189 6952 I/cr_LibraryLoader: Successfully loaded native library 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:11.190 6952 I/cr_CachingUmaRecorder: Flushed 6 samples from 6 histograms, 0 samples were dropped. 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:11.190 6952 I/cr_VariationsUtils: Requesting new seed from IVariationsSeedServer 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:11.206 6952 I/cr_CombinedPProvider: #registerProvider() provider:WV.V7@b9fb410 isPolicyCacheEnabled:false policyProvidersSize:0 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:11.213 6952 I/cr_PolicyProvider: #setManagerAndSource() 0 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:11.277 6952 I/cr_CombinedPProvider: #linkNativeInternal() 1 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:11.284 6952 I/cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL] 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:11.284 6952 I/cr_PolicyProvider: #notifySettingsAvailable() 0 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:11.284 6952 I/cr_CombinedPProvider: #onSettingsAvailable() 0
+#flushPolicies() 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:11.574 6952 D/EGL_emulation: app_time_stats: avg=48.53ms min=9.21ms max=215.53ms count=16 
+12:06:30.363
+Android
+Warning
+ 11-28 11:06:12.162 6952 W/cr_media: BLUETOOTH_CONNECT permission is missing. 
+12:06:30.363
+Android
+Warning
+ 11-28 11:06:12.163 6952 W/cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:12.350 6952 I/Choreographer: Skipped 93 frames!  The application may be doing too much work on its main thread. 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:12.465 6952 I/HWUI    : Davey! duration=1660ms; Flags=0, FrameTimelineVsyncId=70114, IntendedVsync=1338799071906, Vsync=1338865738570, InputEventId=-679773039, HandleInputStart=1338868593178, AnimationStart=1338868594512, PerformTraversalsStart=1338966064262, DrawStart=1338966129470, FrameDeadline=1340415738508, FrameInterval=1338868588762, FrameStartTime=16666666, SyncQueued=1340366000429, SyncStart=1340390248221, IssueDrawCommandsStart=1340390516512, SwapBuffers=1340466579471, FrameCompleted=1340483747512, DequeueBufferDuration=1583, QueueBufferDuration=432375, GpuCompleted=1340483747512, SwapBuffersCompleted=1340467468971, DisplayPresentTime=0, CommandSubmissionCompleted=1340466579471,  
+12:06:30.363
+Android
+Log
+ 11-28 11:06:12.523 6952 I/HWUI    : Davey! duration=1662ms; Flags=0, FrameTimelineVsyncId=70130, IntendedVsync=1338882405236, Vsync=1340432405174, InputEventId=0, HandleInputStart=1340442257096, AnimationStart=1340442258054, PerformTraversalsStart=1340451706929, DrawStart=1340455089137, FrameDeadline=1340515738504, FrameInterval=1340441705804, FrameStartTime=16666666, SyncQueued=1340456171596, SyncStart=1340467704054, IssueDrawCommandsStart=1340469954346, SwapBuffers=1340493521429, FrameCompleted=1340556721304, DequeueBufferDuration=60716041, QueueBufferDuration=125625, GpuCompleted=1340556418346, SwapBuffersCompleted=1340556721304, DisplayPresentTime=0, CommandSubmissionCompleted=1340493521429,  
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:12.649 6952 D/EGL_emulation: app_time_stats: avg=46.02ms min=1.57ms max=135.96ms count=15 
+12:06:30.363
+Android
+Log
+ 11-28 11:06:12.712 6952 I/.nexusai.nx7k2q: Background concurrent mark compact GC freed 11MB AllocSpace bytes, 47(1176KB) LOS objects, 50% free, 14MB/29MB, paused 1.016ms,4.734ms total 171.864ms 
+12:06:30.363
+Android
+Warning
+ 11-28 11:06:12.725 6952 W/.nexusai.nx7k2q: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~s6dnLnuVo4ZhHJdVR2g-yQ==/com.google.android.webview-S-j8Z1Mp5PyfPgrGCyJ-bw==/WebViewGoogle.apk' with 2 weak references 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:14.049 6952 D/EGL_emulation: app_time_stats: avg=185.43ms min=22.02ms max=504.91ms count=7 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:15.147 6952 D/EGL_emulation: app_time_stats: avg=366.09ms min=102.38ms max=500.34ms count=3 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:16.164 6952 D/EGL_emulation: app_time_stats: avg=30.08ms min=13.70ms max=54.40ms count=19 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:17.177 6952 D/EGL_emulation: app_time_stats: avg=42.82ms min=16.96ms max=195.64ms count=15 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:18.705 6952 D/EGL_emulation: app_time_stats: avg=134.36ms min=2.39ms max=528.98ms count=10 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:19.744 6952 D/EGL_emulation: app_time_stats: avg=55.04ms min=15.83ms max=359.56ms count=13 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:20.780 6952 D/EGL_emulation: app_time_stats: avg=54.11ms min=8.37ms max=385.85ms count=13 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:21.796 6952 D/EGL_emulation: app_time_stats: avg=50.79ms min=13.67ms max=282.79ms count=15 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:22.826 6952 D/EGL_emulation: app_time_stats: avg=34.17ms min=14.69ms max=128.61ms count=17 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:23.831 6952 D/EGL_emulation: app_time_stats: avg=502.39ms min=498.63ms max=506.16ms count=2 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:24.877 6952 D/EGL_emulation: app_time_stats: avg=43.24ms min=12.56ms max=114.08ms count=17 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:25.899 6952 D/EGL_emulation: app_time_stats: avg=510.96ms min=499.54ms max=522.38ms count=2 
+12:06:30.363
+Android
+Debug
+ 11-28 11:06:27.011 6952 D/EGL_emulation: app_time_stats: avg=68.68ms min=16.33ms max=313.27ms count=12 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:28.033 6952 D/EGL_emulation: app_time_stats: avg=511.02ms min=501.47ms max=520.58ms count=2 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:29.035 6952 D/EGL_emulation: app_time_stats: avg=500.86ms min=499.21ms max=502.50ms count=2 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:30.038 6952 D/EGL_emulation: app_time_stats: avg=69.13ms min=18.46ms max=316.91ms count=10 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:31.053 6952 D/VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:32.018 6952 D/InsetsController: hide(ime(), fromIme=true) 
+12:06:50.375
+Android
+Log
+ 11-28 11:06:32.253 6952 I/ImeTracker: com.google.android.documentsui:196e62b0: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL 
+12:06:50.375
+Android
+Log
+ 11-28 11:06:32.254 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:2f195192: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false 
+12:06:50.375
+Android
+Log
+ 11-28 11:06:32.255 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:2f195192: onFailed at PHASE_CLIENT_VIEW_SERVED 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:35.465 6952 D/InsetsController: show(ime(), fromIme=true) 
+12:06:50.375
+Android
+Log
+ 11-28 11:06:35.829 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:2925fa76: onShown 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:35.854 6952 D/EGL_emulation: app_time_stats: avg=56.75ms min=22.84ms max=240.09ms count=16 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:37.193 6952 D/EGL_emulation: app_time_stats: avg=245.24ms min=1.71ms max=508.53ms count=5 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:38.212 6952 D/EGL_emulation: app_time_stats: avg=509.57ms min=482.57ms max=536.58ms count=2 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:39.426 6952 D/EGL_emulation: app_time_stats: avg=290.47ms min=16.37ms max=450.63ms count=4 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:40.515 6952 D/EGL_emulation: app_time_stats: avg=544.35ms min=500.84ms max=587.86ms count=2 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:41.293 6952 D/VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:41.583 6952 D/InsetsController: hide(ime(), fromIme=true) 
+12:06:50.375
+Android
+Log
+ 11-28 11:06:41.634 6952 I/ImeTracker: com.google.android.apps.nexuslauncher:f2e09516: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL 
+12:06:50.375
+Android
+Log
+ 11-28 11:06:41.635 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:5f31277c: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false 
+12:06:50.375
+Android
+Log
+ 11-28 11:06:41.636 6952 I/ImeTracker: com.aistudio.nexusai.nx7k2q:5f31277c: onFailed at PHASE_CLIENT_VIEW_SERVED 
+12:06:50.375
+Android
+Warning
+ 11-28 11:06:41.685 6952 W/FrameTracker: Missed SF frame:UNKNOWN: 66, 77758, 0, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.aistudio.nexusai.nx7k2q>
+Missed App frame:UNKNOWN: 74, 77787, 0, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.aistudio.nexusai.nx7k2q>
+Missed SF frame:UNKNOWN: 74, 77787, 0, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.aistudio.nexusai.nx7k2q>
+Missed App frame:UNKNOWN: 74, 77830, 0, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.aistudio.nexusai.nx7k2q>
+Missed SF frame:UNKNOWN: 74, 77830, 0, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.aistudio.nexusai.nx7k2q>
+Missed App frame:UNKNOWN: 74, 77947, 0, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.aistudio.nexusai.nx7k2q>
+Missed SF frame:UNKNOWN: 74, 77947, 0, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.aistudio.nexusai.nx7k2q>
+Missed App frame:UNKNOWN: 74, 77963, 0, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.aistudio.nexusai.nx7k2q>
+Missed SF frame:UNKNOWN: 74, 77963, 0, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.aistudio.nexusai.nx7k2q>
+Missed SF frame:UNKNOWN: 66, 78000, 0, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@com.aistudio.nexusai.nx7k2q> 
+12:06:50.375
+Android
+Debug
+ 11-28 11:06:41.685 6952 V/PerfettoTrigger: Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-80 
+12:07:10.380
+Android
+Error
+ 11-28 11:07:00.240 6952 E/chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (7981) crash detected (code -1). 

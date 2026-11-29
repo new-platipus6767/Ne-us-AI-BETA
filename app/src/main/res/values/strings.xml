@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">NE&gt;&lt;US AI</string>
+    <string name="app_tagline">Inteligencia minimalista cifrada de extremo a extremo</string>
+    <string name="sign_in_with_google">Continuar con Google</string>
+    <string name="nav_explore">Chat</string>
+    <string name="nav_studio">Código</string>
+    <string name="nav_library">Archivo</string>
+    <string name="nav_security">Seguridad</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="offline_mode_active">Modo sin conexión activo</string>
+    <string name="e2ee_badge">E2EE AES-256</string>
+    <string name="voice_command_cd">Activar comando de voz</string>
+    <string name="attach_files_cd">Adjuntar archivos ilimitados</string>
+    <string name="send_prompt_cd">Enviar consulta a NE&gt;&lt;US AI</string>
+    <string name="accessibility_controls_cd">Ajustes de accesibilidad y tamaño de letra</string>
+    <string name="alerts_bell_cd">Alertas críticas del sistema</string>
+    <string name="read_aloud_cd">Leer respuesta en voz alta</string>
+    <string name="stop_reading_cd">Detener lectura en voz alta</string>
+    <string name="copy_content_cd">Copiar contenido</string>
+</resources>
