@@ -241,7 +241,7 @@ class NexusAiRepository(
         generationConfig = if (useThinking) {
             generationConfig {
                 thinkingConfig = thinkingConfig {
-                    thinkingLevel = ThinkingLevel.HIGH
+                    thinkingLevel = ThinkingLevel.MEDIUM
                     includeThoughts = true
                 }
             }
@@ -392,24 +392,34 @@ class NexusAiRepository(
         val inputContent = buildMultimodalContent(prompt, attachments)
         val sdkHistory = sanitizeHistoryForSdk(historyTurns)
 
+        val initialThinking = selectedModel.useThinking || (isCodeMode && selectedModel != AiModelOption.LITE)
+        data class GeminiCandidate(
+            val option: AiModelOption,
+            val withThinking: Boolean,
+            val delayMs: Long
+        )
+
         val candidates = buildList {
-            add(selectedModel to 0L)
+            add(GeminiCandidate(selectedModel, initialThinking, 0L))
+            if (initialThinking) {
+                // If thinking mode hits high server demand, fall back to same model without thinking
+                add(GeminiCandidate(selectedModel, false, 300L))
+            }
             if (selectedModel != AiModelOption.FLASH) {
-                add(AiModelOption.FLASH to 80L)
+                add(GeminiCandidate(AiModelOption.FLASH, false, 600L))
             }
             if (selectedModel != AiModelOption.LITE) {
-                add(AiModelOption.LITE to 220L)
+                add(GeminiCandidate(AiModelOption.LITE, false, 900L))
             }
         }
 
         var lastError: Exception? = null
-        for ((idx, entry) in candidates.withIndex()) {
-            val (option, preDelayMs) = entry
-            if (preDelayMs > 0L) delay(preDelayMs)
+        for ((idx, candidate) in candidates.withIndex()) {
+            if (candidate.delayMs > 0L) delay(candidate.delayMs)
 
-            val enableThinking = option.useThinking || (isCodeMode && option != AiModelOption.LITE)
+            val enableThinking = candidate.withThinking
             val model = buildGenerativeModel(
-                geminiModelName = option.actualGeminiModel,
+                geminiModelName = candidate.option.actualGeminiModel,
                 systemPrompt = systemText,
                 useThinking = enableThinking,
                 enableGoogleSearch = webSearchEnabled
@@ -426,7 +436,7 @@ class NexusAiRepository(
                     emit(
                         StreamChunkResult(
                             text = "",
-                            modelUsed = option.modelId,
+                            modelUsed = candidate.option.modelId,
                             statusNote = buildString {
                                 if (webSearchEnabled) append("Buscando en fuentes web verificadas")
                                 if (webSearchEnabled && enableThinking) append(" · ")
@@ -457,7 +467,7 @@ class NexusAiRepository(
                                 emit(
                                     StreamChunkResult(
                                         text = accumulated.toString(),
-                                        modelUsed = option.modelId,
+                                        modelUsed = candidate.option.modelId,
                                         citations = citationsMap.values.toList(),
                                         thoughtSummary = accumulatedThoughts.toString()
                                     )
@@ -473,7 +483,7 @@ class NexusAiRepository(
                     emit(
                         StreamChunkResult(
                             text = accumulated.toString(),
-                            modelUsed = option.modelId,
+                            modelUsed = candidate.option.modelId,
                             citations = citationsMap.values.toList(),
                             thoughtSummary = accumulatedThoughts.toString()
                         )
@@ -488,14 +498,12 @@ class NexusAiRepository(
                 }
                 throw e
             } catch (e: Exception) {
-                Log.w(TAG, "Model ${option.modelId} (step $idx) failed: ${e.message}", e)
+                Log.w(TAG, "Model candidate ${candidate.option.modelId} (thinking=$enableThinking, step $idx) failed: ${e.message}", e)
                 lastError = e
-                val canRetryNext = idx < candidates.lastIndex &&
-                    accumulated.isEmpty() &&
-                    (isRetryableDemandOrQuotaError(e) || webSearchEnabled || option == AiModelOption.ARGON)
-                if (!canRetryNext) {
-                    throw e
+                if (accumulated.isEmpty() && idx < candidates.lastIndex) {
+                    continue
                 }
+                throw e
             }
         }
         throw (lastError ?: IllegalStateException("No se pudo obtener respuesta de NE><US AI."))
@@ -1034,16 +1042,13 @@ class NexusAiRepository(
     private fun isHighDemandError(error: Throwable): Boolean {
         val (classes, msg) = extractErrorMetadata(error)
         return classes.contains("serviceunavailable") ||
-            classes.contains("server") ||
-            msg.contains("demand") ||
-            msg.contains("demanda") ||
+            msg.contains("service unavailable") ||
+            msg.contains("503") ||
             msg.contains("overload") ||
             msg.contains("saturad") ||
-            msg.contains("unavailable") ||
-            msg.contains("503") ||
-            msg.contains("capacity") ||
-            msg.contains("try again") ||
-            msg.contains("temporarily")
+            msg.contains("high demand") ||
+            msg.contains("mucha demanda") ||
+            msg.contains("temporarily unavailable")
     }
 
     private fun isQuotaOrBillingError(error: Throwable): Boolean {
@@ -1150,16 +1155,16 @@ class NexusAiRepository(
     fun formatFriendlyError(e: Exception): String {
         if (e is CancellationException && e !is TimeoutCancellationException) throw e
         Log.e(TAG, "AI call error", e)
+        val (_, msg) = extractErrorMetadata(e)
         return when {
             e is TimeoutCancellationException ->
-                "La tarea compleja tardó más de 120 segundos. Pulsa Reintentar."
+                "La tarea tardó más de 120 segundos. Pulsa Reintentar."
+            msg.contains("app check") || msg.contains("appcheck") || msg.contains("403") || msg.contains("permission_denied") ->
+                "Verificación de seguridad App Check (403). Conéctate a Internet o verifica los servicios de Google Play."
+            isQuotaOrBillingError(e) ->
+                "Se alcanzó el límite temporal de cuota (Gemini 4 Argon e Imágenes requieren plan Blaze; Flash 3.8 y Lite 3.5 funcionan gratis)."
             isHighDemandError(e) ->
                 "Los servidores tienen mucha demanda en este momento. Pulsa Reintentar en unos segundos."
-            isQuotaOrBillingError(e) ->
-                "Se alcanzó el límite temporal de cuota (Gemini 4 Argon e Imágenes requieren plan Blaze; Flash 3.8, Razonamiento 3.8 y Lite 3.5 funcionan gratis)."
-            e.localizedMessage?.contains("App Check", ignoreCase = true) == true ||
-                e.localizedMessage?.contains("403") == true ->
-                "Error de verificación App Check (403). Asegúrate de tener conexión y vuelve a intentarlo."
             else -> e.localizedMessage ?: "No se pudo completar tu consulta en este momento."
         }
     }

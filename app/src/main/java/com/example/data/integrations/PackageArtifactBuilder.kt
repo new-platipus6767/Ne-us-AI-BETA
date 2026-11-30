@@ -131,7 +131,7 @@ object PackageArtifactBuilder {
             ArtifactFormat.APK -> {
                 val identity = ApkSignerV2.loadOrCreateIdentity(keystoreDir)
                 val entries = buildApkEntries(projectName, packageId, cleanLang, version, code).toMutableList()
-                val existingPaths = entries.map { it.name }.toMutableSet()
+                val existingPaths = entries.map { it.path }.toMutableSet()
                 extraFiles.forEach { (relPath, body) ->
                     val assetPath = "assets/src/${relPath.trimStart('/')}"
                     if (assetPath !in existingPaths) {
@@ -146,7 +146,7 @@ object PackageArtifactBuilder {
             ArtifactFormat.AAB -> {
                 val identity = ApkSignerV2.loadOrCreateIdentity(keystoreDir)
                 val entries = buildAabEntries(projectName, packageId, cleanLang, version, code).toMutableList()
-                val existingPaths = entries.map { it.name }.toMutableSet()
+                val existingPaths = entries.map { it.path }.toMutableSet()
                 extraFiles.forEach { (relPath, body) ->
                     val assetPath = "base/assets/src/${relPath.trimStart('/')}"
                     if (assetPath !in existingPaths) {

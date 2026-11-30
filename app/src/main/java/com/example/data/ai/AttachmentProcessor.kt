@@ -64,22 +64,42 @@ object AttachmentProcessor {
             )
         }
 
+    fun fromBitmap(bitmap: Bitmap, displayName: String = "captura_${System.currentTimeMillis()}.png"): ProcessedAttachment {
+        val scaled = scaleBitmapIfNeeded(bitmap)
+        return ProcessedAttachment(
+            id = "bmp_${System.currentTimeMillis()}_${bitmap.hashCode()}",
+            displayName = displayName,
+            mimeType = "image/png",
+            sizeBytes = (scaled.allocationByteCount).toLong(),
+            bitmap = scaled
+        )
+    }
+
     private fun processSingleUri(context: Context, uri: Uri, index: Int): ProcessedAttachment? {
         val resolver = context.contentResolver
-        val mimeType = resolver.getType(uri) ?: "application/octet-stream"
-        var displayName = "archivo_${index + 1}"
+        var displayName = uri.lastPathSegment?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
+            ?: "archivo_${index + 1}"
         var sizeBytes = 0L
 
-        resolver.query(uri, null, null, null, null)?.use { cursor ->
-            val nameIdx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-            val sizeIdx = cursor.getColumnIndex(OpenableColumns.SIZE)
-            if (cursor.moveToFirst()) {
-                if (nameIdx >= 0) displayName = cursor.getString(nameIdx) ?: displayName
-                if (sizeIdx >= 0) sizeBytes = cursor.getLong(sizeIdx)
+        runCatching {
+            resolver.query(uri, null, null, null, null)?.use { cursor ->
+                val nameIdx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                val sizeIdx = cursor.getColumnIndex(OpenableColumns.SIZE)
+                if (cursor.moveToFirst()) {
+                    if (nameIdx >= 0) displayName = cursor.getString(nameIdx) ?: displayName
+                    if (sizeIdx >= 0) sizeBytes = cursor.getLong(sizeIdx)
+                }
             }
         }
 
         val lowerName = displayName.lowercase()
+        val rawMime = resolver.getType(uri)
+        val mimeType = when {
+            !rawMime.isNullOrBlank() && rawMime != "application/octet-stream" -> rawMime
+            isImageExtension(lowerName) -> inferImageMime(lowerName)
+            else -> rawMime ?: "application/octet-stream"
+        }
+
         val isArchive = isArchiveExtension(lowerName) || mimeType in setOf(
             "application/zip",
             "application/x-zip-compressed",
@@ -97,15 +117,17 @@ object AttachmentProcessor {
             ) ||
             isTextExtension(lowerName)
 
-        if (mimeType.startsWith("image/")) {
+        if (mimeType.startsWith("image/") || isImageExtension(lowerName)) {
             val bitmap = decodeScaledBitmap(context, uri)
-            return ProcessedAttachment(
-                id = "${System.currentTimeMillis()}_$index",
-                displayName = displayName,
-                mimeType = mimeType,
-                sizeBytes = sizeBytes,
-                bitmap = bitmap
-            )
+            if (bitmap != null) {
+                return ProcessedAttachment(
+                    id = "${System.currentTimeMillis()}_$index",
+                    displayName = displayName,
+                    mimeType = if (mimeType.startsWith("image/")) mimeType else inferImageMime(lowerName),
+                    sizeBytes = sizeBytes,
+                    bitmap = bitmap
+                )
+            }
         }
 
         val rawBytes = resolver.openInputStream(uri)?.use { input ->
@@ -268,12 +290,40 @@ object AttachmentProcessor {
             data[2] == 0x08.toByte() && data[3] == 0x00.toByte()
     }
 
+    private fun isImageExtension(lowerName: String): Boolean =
+        lowerName.endsWith(".jpg") ||
+            lowerName.endsWith(".jpeg") ||
+            lowerName.endsWith(".png") ||
+            lowerName.endsWith(".webp") ||
+            lowerName.endsWith(".gif") ||
+            lowerName.endsWith(".bmp") ||
+            lowerName.endsWith(".heic") ||
+            lowerName.endsWith(".heif")
+
+    private fun inferImageMime(lowerName: String): String = when {
+        lowerName.endsWith(".png") -> "image/png"
+        lowerName.endsWith(".webp") -> "image/webp"
+        lowerName.endsWith(".gif") -> "image/gif"
+        lowerName.endsWith(".bmp") -> "image/bmp"
+        else -> "image/jpeg"
+    }
+
+    private fun scaleBitmapIfNeeded(bitmap: Bitmap): Bitmap {
+        val maxDim = max(bitmap.width, bitmap.height)
+        if (maxDim <= MAX_IMAGE_DIM || maxDim <= 0) return bitmap
+        val ratio = MAX_IMAGE_DIM.toFloat() / maxDim.toFloat()
+        val w = (bitmap.width * ratio).toInt().coerceAtLeast(1)
+        val h = (bitmap.height * ratio).toInt().coerceAtLeast(1)
+        return Bitmap.createScaledBitmap(bitmap, w, h, true)
+    }
+
     private fun decodeScaledBitmap(context: Context, uri: Uri): Bitmap? {
         val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         context.contentResolver.openInputStream(uri)?.use {
             BitmapFactory.decodeStream(it, null, boundsOpts)
         }
         val maxDim = max(boundsOpts.outWidth, boundsOpts.outHeight)
+        if (maxDim <= 0) return null
         var sampleSize = 1
         while (maxDim / sampleSize > MAX_IMAGE_DIM) {
             sampleSize *= 2

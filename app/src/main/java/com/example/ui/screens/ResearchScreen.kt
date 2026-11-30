@@ -1,6 +1,10 @@
 package com.example.ui.screens
 
 import android.Manifest
+import android.app.Activity
+import android.content.ClipDescription
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -17,8 +21,11 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.draganddrop.dragAndDropTarget
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,20 +55,30 @@ import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Analytics
+import androidx.compose.material.icons.outlined.ArrowDropDown
 import androidx.compose.material.icons.outlined.AttachFile
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.AutoFixHigh
+import androidx.compose.material.icons.outlined.Bookmarks
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.CloudUpload
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.FolderZip
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.PhotoCamera
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Stop
+import androidx.compose.material.icons.outlined.TravelExplore
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -69,10 +86,12 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -81,6 +100,7 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -89,6 +109,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draganddrop.DragAndDropEvent
+import androidx.compose.ui.draganddrop.DragAndDropTarget
+import androidx.compose.ui.draganddrop.toAndroidDragEvent
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -106,7 +129,9 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import com.example.data.ai.AiModelOption
 import com.example.data.ai.ImageAspectOption
 import com.example.data.ai.VoiceAndSpeechManager
 import com.example.data.ai.VoiceIntentCommand
@@ -115,9 +140,11 @@ import com.example.data.integrations.ChatArtifactMeta
 import com.example.data.integrations.PackageArtifactBuilder
 import com.example.data.model.WorkspaceMode
 import com.example.ui.components.ChatArtifactCard
+import com.example.ui.components.CitationsSourcesSection
 import com.example.ui.components.IntegratedCodeTab
 import com.example.ui.components.IntegratedCodeWorkspace
 import com.example.ui.components.NexusFormattedMessageBody
+import com.example.ui.components.NexusToolsBottomSheet
 import com.example.ui.components.StructuredAnalysisCard
 import com.example.ui.viewmodel.CodeStudioUiState
 import com.example.ui.viewmodel.DecryptedMessage
@@ -125,12 +152,21 @@ import com.example.ui.viewmodel.DecryptedRevision
 import com.example.ui.viewmodel.ImageStudioUiState
 import com.example.ui.viewmodel.StreamUiState
 import com.example.ui.viewmodel.WorkspaceUiState
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+private tailrec fun Context.findActivityOrNull(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivityOrNull()
+    else -> null
+}
+
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ResearchScreen(
     state: WorkspaceUiState,
@@ -145,6 +181,12 @@ fun ResearchScreen(
     onSelectMode: (WorkspaceMode) -> Unit,
     onSelectAspect: (ImageAspectOption) -> Unit,
     onAddAttachments: (List<Uri>) -> Unit,
+    onAddDroppedAttachments: (List<Uri>, () -> Unit) -> Unit = { uris, done ->
+        onAddAttachments(uris)
+        done()
+    },
+    onAddBitmapAttachment: (Bitmap) -> Unit = {},
+    onGetThreadMarkdown: () -> String = { "" },
     onRemoveAttachment: (String) -> Unit,
     onSubmitPrompt: (String) -> Unit,
     onRetryWithFlash: () -> Unit,
@@ -165,7 +207,16 @@ fun ResearchScreen(
     onClearStudioBanners: () -> Unit,
     onBuildArtifactInChat: (format: ArtifactFormat, codeOverride: String?, langOverride: String?) -> Unit,
     onAttachArtifact: (ChatArtifactMeta) -> Unit,
-    onVoiceCommand: (VoiceIntentCommand) -> Unit
+    onVoiceCommand: (VoiceIntentCommand) -> Unit,
+    onSelectModel: (AiModelOption) -> Unit = {},
+    onToggleWebSearch: (Boolean) -> Unit = {},
+    onToggleDeepResearch: (Boolean) -> Unit = {},
+    onSelectSpace: (String?) -> Unit = {},
+    onCreateSpace: (name: String, instructions: String) -> Unit = { _, _ -> },
+    onSelectFile: (String) -> Unit = {},
+    onCreateFile: (String) -> Unit = {},
+    onDeleteFile: (String) -> Unit = {},
+    onSelectVisualElement: (String?) -> Unit = {}
 ) {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
@@ -174,7 +225,11 @@ fun ResearchScreen(
     var activeCodeTab by rememberSaveable { mutableStateOf(IntegratedCodeTab.CHAT) }
     var inlineStudioOpen by rememberSaveable { mutableStateOf(false) }
     var pendingSaveArtifact by remember { mutableStateOf<ChatArtifactMeta?>(null) }
+    var pendingSaveBitmap by remember { mutableStateOf<Bitmap?>(null) }
     var artifactStatusMsg by remember { mutableStateOf<String?>(null) }
+    var showCreateSpaceDialog by remember { mutableStateOf(false) }
+    var showToolsSheet by remember { mutableStateOf(false) }
+    var isDragOver by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
     val showCodeSubBar = state.mode == WorkspaceMode.CODE || inlineStudioOpen
 
@@ -217,10 +272,57 @@ fun ResearchScreen(
         }
     }
 
+    val saveGeneratedImageLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("image/png")
+    ) { destUri ->
+        val bmp = pendingSaveBitmap
+        pendingSaveBitmap = null
+        if (destUri != null && bmp != null) {
+            scope.launch {
+                val ok = withContext(Dispatchers.IO) {
+                    runCatching {
+                        context.contentResolver.openOutputStream(destUri)?.use { out ->
+                            bmp.compress(Bitmap.CompressFormat.PNG, 100, out)
+                        } ?: false
+                    }.getOrDefault(false)
+                }
+                artifactStatusMsg = if (ok) "Imagen guardada correctamente." else "No se pudo guardar la imagen."
+            }
+        }
+    }
+
+    val exportMarkdownLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/markdown")
+    ) { destUri ->
+        if (destUri != null) {
+            scope.launch {
+                val md = onGetThreadMarkdown()
+                val ok = withContext(Dispatchers.IO) {
+                    runCatching {
+                        context.contentResolver.openOutputStream(destUri)?.use { out ->
+                            out.write(md.toByteArray(Charsets.UTF_8))
+                        }
+                        true
+                    }.getOrDefault(false)
+                }
+                artifactStatusMsg = if (ok) "Conversación exportada en Markdown." else "No se pudo exportar el chat."
+            }
+        }
+    }
+
     val mediaPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickMultipleVisualMedia(maxItems = 10)
     ) { uris ->
         if (uris.isNotEmpty()) onAddAttachments(uris)
+    }
+
+    val cameraLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicturePreview()
+    ) { bmp ->
+        if (bmp != null) {
+            onAddBitmapAttachment(bmp)
+            artifactStatusMsg = "Foto capturada y lista para analizar o editar."
+        }
     }
 
     val micPermissionLauncher = rememberLauncherForActivityResult(
@@ -236,8 +338,69 @@ fun ResearchScreen(
         }
     }
 
+    val dropTarget = remember(context) {
+        object : DragAndDropTarget {
+            override fun onStarted(event: DragAndDropEvent) {
+                isDragOver = true
+            }
+
+            override fun onEntered(event: DragAndDropEvent) {
+                isDragOver = true
+            }
+
+            override fun onExited(event: DragAndDropEvent) {
+                isDragOver = false
+            }
+
+            override fun onEnded(event: DragAndDropEvent) {
+                isDragOver = false
+            }
+
+            override fun onDrop(event: DragAndDropEvent): Boolean {
+                isDragOver = false
+                val androidEvent = event.toAndroidDragEvent()
+                val clipData = androidEvent.clipData ?: return false
+
+                val uris = mutableListOf<Uri>()
+                val texts = mutableListOf<String>()
+                for (i in 0 until clipData.itemCount) {
+                    val item = clipData.getItemAt(i)
+                    val uri = item.uri
+                    if (uri != null) {
+                        uris.add(uri)
+                    } else {
+                        val txt = item.coerceToText(context)?.toString()?.trim()
+                        if (!txt.isNullOrBlank()) texts.add(txt)
+                    }
+                }
+
+                if (uris.isNotEmpty()) {
+                    val dropPerms = runCatching {
+                        context.findActivityOrNull()?.requestDragAndDropPermissions(androidEvent)
+                    }.getOrNull()
+                    onAddDroppedAttachments(uris) {
+                        runCatching { dropPerms?.release() }
+                    }
+                    artifactStatusMsg = if (uris.size == 1) {
+                        "Elemento soltado y listo para usar."
+                    } else {
+                        "${uris.size} archivos soltados y listos para usar."
+                    }
+                }
+                if (texts.isNotEmpty()) {
+                    val combined = texts.joinToString("\n")
+                    promptText = if (promptText.isBlank()) combined else "$promptText\n$combined"
+                }
+                return uris.isNotEmpty() || texts.isNotEmpty()
+            }
+        }
+    }
+
     val density = LocalDensity.current
-    val imeBottomPx = WindowInsets.ime.getBottom(density)
+    val imeInsets = WindowInsets.ime
+    val isImeVisible by remember(density, imeInsets) {
+        derivedStateOf { imeInsets.getBottom(density) > 0 }
+    }
 
     LaunchedEffect(state.messages.size) {
         if (state.messages.isNotEmpty()) {
@@ -245,24 +408,41 @@ fun ResearchScreen(
         }
     }
 
-    LaunchedEffect(state.streamState, imeBottomPx) {
+    LaunchedEffect(state.streamState is StreamUiState.Streaming, isImeVisible) {
         val total = listState.layoutInfo.totalItemsCount
-        if (total > 0 && (imeBottomPx > 0 || state.streamState !is StreamUiState.Idle)) {
+        if (total > 0 && (isImeVisible || state.streamState !is StreamUiState.Idle)) {
             listState.scrollToItem(total - 1)
         }
     }
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .background(MaterialTheme.colorScheme.background)
+            .dragAndDropTarget(
+                shouldStartDragAndDrop = { event ->
+                    val desc = event.toAndroidDragEvent().clipDescription
+                    desc != null && (
+                        desc.hasMimeType("image/*") ||
+                            desc.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) ||
+                            desc.hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML) ||
+                            desc.hasMimeType("application/*") ||
+                            desc.hasMimeType("text/*") ||
+                            desc.mimeTypeCount > 0
+                        )
+                },
+                target = dropTarget
+            )
     ) {
         Column(
-            modifier = Modifier
-                .widthIn(max = 840.dp)
-                .fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            Column(
+                modifier = Modifier
+                    .widthIn(max = 840.dp)
+                    .fillMaxSize()
+            ) {
             // Cozy Top Mode Bar (Clean pills + New Chat button, no model dropdown clutter)
             Row(
                 modifier = Modifier
@@ -358,6 +538,154 @@ fun ResearchScreen(
                 }
             }
 
+            // Compact AI Capabilities Bar: Model Selector · Web Search · Deep Research · Space
+            if (state.mode != WorkspaceMode.IMAGE) {
+                var showModelMenu by remember { mutableStateOf(false) }
+                var showSpaceMenu by remember { mutableStateOf(false) }
+                val activeSpace = state.spaces.firstOrNull { it.id == state.activeSpaceId }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 14.dp, vertical = 2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box {
+                        FilterChip(
+                            selected = false,
+                            onClick = { showModelMenu = true },
+                            shape = CircleShape,
+                            leadingIcon = {
+                                Icon(Icons.Outlined.Memory, contentDescription = null, modifier = Modifier.size(14.dp))
+                            },
+                            trailingIcon = {
+                                Icon(Icons.Outlined.ArrowDropDown, contentDescription = null, modifier = Modifier.size(16.dp))
+                            },
+                            label = {
+                                Text(
+                                    text = state.selectedModel.shortLabel,
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            },
+                            modifier = Modifier.testTag("model_selector_chip")
+                        )
+                        DropdownMenu(
+                            expanded = showModelMenu,
+                            onDismissRequest = { showModelMenu = false }
+                        ) {
+                            AiModelOption.entries.forEach { option ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            Text(
+                                                text = option.label,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = if (state.selectedModel == option) {
+                                                    MaterialTheme.colorScheme.primary
+                                                } else {
+                                                    MaterialTheme.colorScheme.onSurface
+                                                }
+                                            )
+                                        }
+                                    },
+                                    onClick = {
+                                        showModelMenu = false
+                                        onSelectModel(option)
+                                    }
+                                )
+                            }
+                        }
+                    }
+
+                    FilterChip(
+                        selected = state.webSearchEnabled,
+                        onClick = { onToggleWebSearch(!state.webSearchEnabled) },
+                        shape = CircleShape,
+                        leadingIcon = {
+                            Icon(Icons.Outlined.Public, contentDescription = null, modifier = Modifier.size(14.dp))
+                        },
+                        label = { Text("Búsqueda + Citas", style = MaterialTheme.typography.labelSmall) },
+                        modifier = Modifier.testTag("web_search_toggle_chip")
+                    )
+
+                    FilterChip(
+                        selected = state.deepResearchEnabled,
+                        onClick = { onToggleDeepResearch(!state.deepResearchEnabled) },
+                        shape = CircleShape,
+                        leadingIcon = {
+                            Icon(Icons.Outlined.TravelExplore, contentDescription = null, modifier = Modifier.size(14.dp))
+                        },
+                        label = { Text("Deep Research", style = MaterialTheme.typography.labelSmall) },
+                        modifier = Modifier.testTag("deep_research_toggle_chip")
+                    )
+
+                    FilterChip(
+                        selected = showToolsSheet,
+                        onClick = { showToolsSheet = true },
+                        shape = CircleShape,
+                        leadingIcon = {
+                            Icon(Icons.Outlined.AutoFixHigh, contentDescription = null, modifier = Modifier.size(14.dp))
+                        },
+                        label = { Text("Herramientas", style = MaterialTheme.typography.labelSmall) },
+                        modifier = Modifier.testTag("tools_sheet_chip")
+                    )
+
+                    Box {
+                        FilterChip(
+                            selected = activeSpace != null,
+                            onClick = { showSpaceMenu = true },
+                            shape = CircleShape,
+                            leadingIcon = {
+                                Icon(Icons.Outlined.Bookmarks, contentDescription = null, modifier = Modifier.size(14.dp))
+                            },
+                            label = {
+                                Text(
+                                    text = activeSpace?.name ?: "Espacio",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            },
+                            modifier = Modifier.testTag("space_selector_chip")
+                        )
+                        DropdownMenu(
+                            expanded = showSpaceMenu,
+                            onDismissRequest = { showSpaceMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("Sin espacio (General)") },
+                                onClick = {
+                                    showSpaceMenu = false
+                                    onSelectSpace(null)
+                                }
+                            )
+                            state.spaces.forEach { sp ->
+                                DropdownMenuItem(
+                                    text = { Text(sp.name) },
+                                    onClick = {
+                                        showSpaceMenu = false
+                                        onSelectSpace(sp.id)
+                                    }
+                                )
+                            }
+                            HorizontalDivider()
+                            DropdownMenuItem(
+                                text = { Text("+ Crear nuevo espacio") },
+                                onClick = {
+                                    showSpaceMenu = false
+                                    showCreateSpaceDialog = true
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+
             // Integrated Code Sub-Bar inside Chat
             AnimatedVisibility(visible = showCodeSubBar) {
                 Row(
@@ -402,6 +730,10 @@ fun ResearchScreen(
                         state = state,
                         onSelectAspect = onSelectAspect,
                         onEditImage = onEditImage,
+                        onSaveBitmap = { bmp ->
+                            pendingSaveBitmap = bmp
+                            saveGeneratedImageLauncher.launch("nexus_img_${System.currentTimeMillis()}.png")
+                        },
                         onShareBitmap = { bmp, prompt ->
                             runCatching {
                                 val bytes = ByteArrayOutputStream()
@@ -441,7 +773,11 @@ fun ResearchScreen(
                         onBuildArtifactInChat = { fmt ->
                             onBuildArtifactInChat(fmt, null, null)
                             activeCodeTab = IntegratedCodeTab.CHAT
-                        }
+                        },
+                        onSelectFile = onSelectFile,
+                        onCreateFile = onCreateFile,
+                        onDeleteFile = onDeleteFile,
+                        onSelectVisualElement = onSelectVisualElement
                     )
                 } else if (state.messages.isEmpty() && state.streamState is StreamUiState.Idle) {
                     CozyEmptyChatState(
@@ -450,6 +786,7 @@ fun ResearchScreen(
                         onOpenCodeWorkspace = if (state.mode == WorkspaceMode.CODE) {
                             { activeCodeTab = IntegratedCodeTab.EDITOR }
                         } else null,
+                        onOpenTools = { showToolsSheet = true },
                         onStarterClick = { starter ->
                             promptText = starter
                             onSubmitPrompt(starter)
@@ -543,10 +880,10 @@ fun ResearchScreen(
                                             ) {
                                                 TypingDotsIndicator()
                                                 Text(
-                                                    text = if (state.mode == WorkspaceMode.DATA) {
-                                                        "Analizando tus datos..."
-                                                    } else {
-                                                        "Escribiendo..."
+                                                    text = when {
+                                                        state.streamStatusNote.isNotBlank() -> state.streamStatusNote
+                                                        state.mode == WorkspaceMode.DATA -> "Analizando tus datos..."
+                                                        else -> "Escribiendo..."
                                                     },
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -715,22 +1052,38 @@ fun ResearchScreen(
                         }
                     }
                     state.attachments.forEach { file ->
+                        val previewBmp = file.bitmap
                         Surface(
-                            shape = CircleShape,
+                            shape = RoundedCornerShape(16.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant
                         ) {
                             Row(
-                                modifier = Modifier.padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                                modifier = Modifier.padding(start = 8.dp, end = 6.dp, top = 5.dp, bottom = 5.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
-                                Icon(Icons.Outlined.AttachFile, contentDescription = null, modifier = Modifier.size(14.dp))
+                                if (previewBmp != null) {
+                                    Image(
+                                        bitmap = previewBmp.asImageBitmap(),
+                                        contentDescription = file.displayName,
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier
+                                            .size(34.dp)
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .clickable {
+                                                onEditImage(previewBmp)
+                                                onSelectMode(WorkspaceMode.IMAGE)
+                                            }
+                                    )
+                                } else {
+                                    Icon(Icons.Outlined.AttachFile, contentDescription = null, modifier = Modifier.size(14.dp))
+                                }
                                 Text(
                                     text = file.displayName,
                                     style = MaterialTheme.typography.labelSmall,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.widthIn(max = 150.dp)
+                                    modifier = Modifier.widthIn(max = 130.dp)
                                 )
                                 IconButton(
                                     onClick = { onRemoveAttachment(file.id) },
@@ -743,6 +1096,38 @@ fun ResearchScreen(
                                     )
                                 }
                             }
+                        }
+                    }
+                    if (state.attachments.isNotEmpty()) {
+                        val hasImageAtt = state.attachments.any { it.isImage }
+                        val quickChips = buildList {
+                            if (hasImageAtt) {
+                                add("Describir imagen" to "Describe detalladamente qué aparece en las imágenes adjuntas.")
+                                add("Extraer texto (OCR)" to "Extrae todo el texto, código o datos visibles en las imágenes adjuntas.")
+                                add("Editar en Estudio" to "__EDIT_IMAGE__")
+                            }
+                            add("Resumir" to "Resume detalladamente los archivos adjuntos.")
+                            add("Extraer datos" to "Extrae todos los datos clave, tablas y métricas de los adjuntos.")
+                            add("Comparar" to "Compara y contrasta la información entre los archivos o imágenes adjuntas.")
+                            add("Auditar código" to "Revisa el código o documento adjunto buscando mejoras y errores.")
+                        }
+                        quickChips.forEach { (chipLabel, chipPrompt) ->
+                            FilterChip(
+                                selected = false,
+                                onClick = {
+                                    if (chipPrompt == "__EDIT_IMAGE__") {
+                                        val bmp = state.attachments.firstOrNull { it.bitmap != null }?.bitmap
+                                        if (bmp != null) {
+                                            onEditImage(bmp)
+                                            onSelectMode(WorkspaceMode.IMAGE)
+                                        }
+                                    } else {
+                                        onSubmitPrompt(chipPrompt)
+                                    }
+                                },
+                                shape = CircleShape,
+                                label = { Text(chipLabel, style = MaterialTheme.typography.labelSmall) }
+                            )
                         }
                     }
                 }
@@ -773,15 +1158,48 @@ fun ResearchScreen(
                 }
             }
 
-            // Cozy Floating Rounded-Pill Chat Composer
+            // Cozy Floating Liquid Glass Pill Chat Composer
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                    .padding(horizontal = 14.dp, vertical = 6.dp),
                 shape = RoundedCornerShape(28.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.84f),
+                border = BorderStroke(
+                    width = 1.2.dp,
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.24f)
+                ),
+                shadowElevation = 6.dp
             ) {
                 Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)) {
+                    val isEditingVisualElement = state.mode != WorkspaceMode.IMAGE &&
+                        showCodeSubBar &&
+                        activeCodeTab != IntegratedCodeTab.CHAT &&
+                        !studioState.selectedVisualElement.isNullOrBlank()
+                    if (isEditingVisualElement) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 6.dp, vertical = 2.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = "Editando visualmente: ${studioState.selectedVisualElement}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                            IconButton(
+                                onClick = { onSelectVisualElement(null) },
+                                modifier = Modifier.size(22.dp)
+                            ) {
+                                Icon(Icons.Outlined.Close, contentDescription = "Quitar selección", modifier = Modifier.size(14.dp))
+                            }
+                        }
+                    }
                     TextField(
                         value = promptText,
                         onValueChange = { promptText = it },
@@ -789,10 +1207,11 @@ fun ResearchScreen(
                             Text(
                                 when {
                                     state.mode == WorkspaceMode.IMAGE -> "Cuéntame qué imagen quieres crear..."
+                                    isEditingVisualElement -> "¿Qué cambiamos de este elemento?"
                                     showCodeSubBar && activeCodeTab != IntegratedCodeTab.CHAT ->
-                                        "Pide cambios en el código (en vivo)..."
-                                    state.mode == WorkspaceMode.DATA -> "Pega datos o adjunta un archivo..."
-                                    state.mode == WorkspaceMode.CODE -> "¿Qué web, app o código armamos hoy?"
+                                        "Pide cambios en el proyecto o nuevo archivo..."
+                                    state.mode == WorkspaceMode.DATA -> "Pega datos o adjunta PDF/CSV/imagen..."
+                                    state.mode == WorkspaceMode.CODE -> "¿Qué app React, web, API o APK armamos?"
                                     else -> "Escribe algo por aquí..."
                                 },
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -843,6 +1262,17 @@ fun ResearchScreen(
                                 Icon(
                                     imageVector = Icons.Outlined.Image,
                                     contentDescription = "Adjuntar imágenes desde galería"
+                                )
+                            }
+                            IconButton(
+                                onClick = { cameraLauncher.launch(null) },
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .testTag("camera_capture_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.PhotoCamera,
+                                    contentDescription = "Hacer foto con cámara"
                                 )
                             }
                             IconButton(
@@ -941,9 +1371,142 @@ fun ResearchScreen(
                             )
                         }
                     }
+                    }
                 }
             }
         }
+
+        // Drag & Drop Overlay when dragging images/files over the app
+        AnimatedVisibility(
+            visible = isDragOver,
+            modifier = Modifier.fillMaxSize()
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background.copy(alpha = 0.88f))
+                    .padding(24.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(28.dp),
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
+                    modifier = Modifier.widthIn(max = 420.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(28.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.CloudUpload,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(48.dp)
+                        )
+                        Text(
+                            text = "Suelta tus imágenes o archivos aquí",
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            textAlign = TextAlign.Center
+                        )
+                        Text(
+                            text = "Soporta fotos, capturas, documentos, código y texto arrastrado desde otras apps.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    if (showToolsSheet) {
+        NexusToolsBottomSheet(
+            currentDraft = promptText,
+            hasAttachments = state.attachments.isNotEmpty(),
+            hasImageAttachment = state.attachments.any { it.isImage } || state.editingBitmap != null,
+            hasMessages = state.messages.isNotEmpty(),
+            onDismiss = { showToolsSheet = false },
+            onRunToolPrompt = { prompt, targetMode ->
+                if (targetMode != null && state.mode != targetMode) {
+                    onSelectMode(targetMode)
+                }
+                onSubmitPrompt(prompt)
+                promptText = ""
+            },
+            onFillPromptDraft = { draft ->
+                promptText = draft
+            },
+            onOpenImageStudio = {
+                onSelectMode(WorkspaceMode.IMAGE)
+            },
+            onPickImageForOcr = {
+                mediaPickerLauncher.launch(
+                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                )
+            },
+            onExportThreadMarkdown = {
+                exportMarkdownLauncher.launch("nexus_chat_${System.currentTimeMillis()}.md")
+            },
+            onShareThread = {
+                val md = onGetThreadMarkdown()
+                if (md.isNotBlank()) {
+                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, md)
+                    }
+                    runCatching {
+                        context.startActivity(Intent.createChooser(shareIntent, "Compartir conversación"))
+                    }
+                }
+            }
+        )
+    }
+
+    if (showCreateSpaceDialog) {
+        var spName by remember { mutableStateOf("") }
+        var spInstr by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { showCreateSpaceDialog = false },
+            title = { Text("Nuevo Espacio de Trabajo") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        "Agrupa hilos y define instrucciones fijas para este proyecto o tema.",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    OutlinedTextField(
+                        value = spName,
+                        onValueChange = { spName = it },
+                        label = { Text("Nombre del espacio") },
+                        singleLine = true
+                    )
+                    OutlinedTextField(
+                        value = spInstr,
+                        onValueChange = { spInstr = it },
+                        label = { Text("Instrucciones personalizadas (opcional)") },
+                        minLines = 2
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        onCreateSpace(spName, spInstr)
+                        showCreateSpaceDialog = false
+                    },
+                    enabled = spName.isNotBlank()
+                ) {
+                    Text("Crear")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCreateSpaceDialog = false }) { Text("Cancelar") }
+            }
+        )
     }
 }
 
@@ -951,15 +1514,19 @@ fun ResearchScreen(
 private fun NexusAvatarBadge(modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier.size(30.dp),
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.primary,
-        contentColor = MaterialTheme.colorScheme.onPrimary
+        shape = RoundedCornerShape(8.dp),
+        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary)
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Icon(
-                imageVector = Icons.Outlined.AutoAwesome,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp)
+            Text(
+                text = "><",
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Black,
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    fontSize = 11.sp
+                ),
+                color = MaterialTheme.colorScheme.primary
             )
         }
     }
@@ -995,6 +1562,7 @@ private fun CozyEmptyChatState(
     mode: WorkspaceMode,
     isOnline: Boolean,
     onOpenCodeWorkspace: (() -> Unit)? = null,
+    onOpenTools: () -> Unit = {},
     onStarterClick: (String) -> Unit
 ) {
     val greeting = when (mode) {
@@ -1004,7 +1572,7 @@ private fun CozyEmptyChatState(
         WorkspaceMode.IMAGE -> "¿Qué creamos juntos hoy?"
     }
     val subtitle = if (isOnline) {
-        "Cuéntame lo que necesites, sube cualquier archivo o háblame por voz."
+        "Escribe, suelta imágenes o archivos aquí, haz una foto o háblame por voz."
     } else {
         "Estás sin conexión: responderé al instante desde tu bóveda local."
     }
@@ -1014,14 +1582,15 @@ private fun CozyEmptyChatState(
             "Revisa estas latencias API (12, 14, 15, 89, 13 ms) y detecta anomalías"
         )
         WorkspaceMode.CODE -> listOf(
-            "Crea una página web moderna en blanco y negro con métricas en tiempo real",
-            "Hazme una calculadora elegante en HTML lista para vista previa",
-            "Escríbeme una función limpia en Kotlin con corrutinas para sincronizar datos"
+            "Crea una app React full-stack de tareas con Supabase SQL y estilos CSS",
+            "Genera un panel de métricas en React TSX listo para editar elementos visuales",
+            "Escríbeme un backend Python FastAPI con endpoint Stripe Checkout + test",
+            "Crea una app HTML5 interactiva y empaquétala en APK en este chat"
         )
         WorkspaceMode.RESEARCH, WorkspaceMode.IMAGE -> listOf(
-            "Explícame de forma sencilla cómo funciona el cifrado de extremo a extremo",
-            "Dame 5 ideas creativas para una app minimalista y útil",
-            "Ayúdame a redactar un mensaje amable y claro para mi equipo"
+            "Investiga y compara las últimas novedades de Android 16 y Kotlin Multiplatform",
+            "Dame una arquitectura paso a paso para app con autenticación y pagos Stripe",
+            "Ayúdame a redactar una especificación técnica clara para mi proyecto"
         )
     }
 
@@ -1033,21 +1602,6 @@ private fun CozyEmptyChatState(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Surface(
-            modifier = Modifier.size(60.dp),
-            shape = CircleShape,
-            color = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = Icons.Outlined.AutoAwesome,
-                    contentDescription = null,
-                    modifier = Modifier.size(30.dp)
-                )
-            }
-        }
-        Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = greeting,
             style = MaterialTheme.typography.headlineMedium,
@@ -1106,6 +1660,15 @@ private fun CozyEmptyChatState(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text("Abrir Editor y Vista Previa ahora")
                 }
+            }
+            OutlinedButton(
+                onClick = onOpenTools,
+                shape = CircleShape,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(Icons.Outlined.AutoFixHigh, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(modifier = Modifier.width(6.dp))
+                Text("Explorar herramientas (Traducir, OCR, Diagramas, APK...)")
             }
         }
     }
@@ -1199,6 +1762,10 @@ private fun CozyChatBubble(
                             onPreviewCodeInChat = onPreviewCodeInChat,
                             onPackageCodeInChat = onPackageCodeInChat
                         )
+                        if (message.citations.isNotEmpty()) {
+                            Spacer(modifier = Modifier.height(10.dp))
+                            CitationsSourcesSection(citations = message.citations)
+                        }
                         if (message.artifact != null) {
                             Spacer(modifier = Modifier.height(10.dp))
                             ChatArtifactCard(
@@ -1237,9 +1804,17 @@ private fun CozyChatBubble(
                         )
                     }
                     Text(
-                        text = timeText,
+                        text = buildString {
+                            append(timeText)
+                            if (!message.modelUsed.isNullOrBlank()) {
+                                append(" · ")
+                                append(message.modelUsed)
+                            }
+                        },
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
@@ -1252,6 +1827,7 @@ private fun ImageStudioContent(
     state: WorkspaceUiState,
     onSelectAspect: (ImageAspectOption) -> Unit,
     onEditImage: (Bitmap?) -> Unit,
+    onSaveBitmap: (Bitmap) -> Unit,
     onShareBitmap: (Bitmap, String) -> Unit
 ) {
     Column(
@@ -1344,11 +1920,19 @@ private fun ImageStudioContent(
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(imgState.prompt, style = MaterialTheme.typography.bodySmall)
                         Spacer(modifier = Modifier.height(8.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            modifier = Modifier.horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
                             OutlinedButton(onClick = { onEditImage(imgState.bitmap) }, shape = CircleShape) {
                                 Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text("Editar")
+                            }
+                            OutlinedButton(onClick = { onSaveBitmap(imgState.bitmap) }, shape = CircleShape) {
+                                Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("Guardar")
                             }
                             Button(onClick = { onShareBitmap(imgState.bitmap, imgState.prompt) }, shape = CircleShape) {
                                 Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))

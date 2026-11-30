@@ -10,7 +10,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,10 +26,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AccessibilityNew
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.CloudUpload
 import androidx.compose.material.icons.outlined.ContentCopy
@@ -57,6 +62,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -67,7 +73,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.example.data.ai.AiModelOption
 import com.example.security.TotpManager
+import com.example.ui.theme.AccentTheme
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.LocalNexusColors
 import com.example.ui.theme.ThemeMode
@@ -75,6 +83,7 @@ import com.example.ui.viewmodel.SecurityUiState
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SecurityAndIntegrationsScreen(
     state: SecurityUiState,
@@ -98,7 +107,13 @@ fun SecurityAndIntegrationsScreen(
     onTestSlackAlert: () -> Unit,
     onAcknowledgeAlert: (String) -> Unit,
     onClearMessages: () -> Unit,
-    onSignOut: () -> Unit
+    onSignOut: () -> Unit,
+    onAccentThemeChange: (AccentTheme) -> Unit = {},
+    onSelectedModelChange: (AiModelOption) -> Unit = {},
+    onSaveExternalAiKey: (provider: String, key: String) -> Unit = { _, _ -> },
+    onSaveSupabaseConfig: (url: String, anonKey: String?) -> Unit = { _, _ -> },
+    onTestSupabase: (url: String, anonKey: String?) -> Unit = { _, _ -> },
+    onTestStripe: (key: String?) -> Unit = {}
 ) {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
@@ -119,6 +134,15 @@ fun SecurityAndIntegrationsScreen(
         mutableStateOf(state.localPrefs.vercelDefaultProject)
     }
     var slackWebhookInput by remember { mutableStateOf("") }
+
+    var perplexityKeyInput by remember { mutableStateOf("") }
+    var openAiKeyInput by remember { mutableStateOf("") }
+    var anthropicKeyInput by remember { mutableStateOf("") }
+    var supabaseUrlInput by remember(state.localPrefs.supabaseUrl) {
+        mutableStateOf(state.localPrefs.supabaseUrl)
+    }
+    var supabaseKeyInput by remember { mutableStateOf("") }
+    var stripeKeyInput by remember { mutableStateOf("") }
 
     var notificationPermissionGranted by remember {
         mutableStateOf(
@@ -270,12 +294,38 @@ fun SecurityAndIntegrationsScreen(
                                     Text(
                                         when (mode) {
                                             ThemeMode.SYSTEM -> "Sistema"
-                                            ThemeMode.DARK -> "Oscuro (B/N)"
-                                            ThemeMode.LIGHT -> "Claro (N/B)"
+                                            ThemeMode.DARK -> "Oscuro"
+                                            ThemeMode.LIGHT -> "Claro"
                                         }
                                     )
                                 },
                                 modifier = Modifier.testTag("theme_chip_${mode.name.lowercase()}")
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        "Paleta de Color (Rosa, Azul, Esmeralda, Violeta, Ámbar o Clásico)",
+                        style = MaterialTheme.typography.titleSmall
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        AccentTheme.entries.forEach { accent ->
+                            FilterChip(
+                                selected = state.localPrefs.accentTheme == accent,
+                                onClick = { onAccentThemeChange(accent) },
+                                leadingIcon = {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(12.dp)
+                                            .background(Color(accent.swatchHex), CircleShape)
+                                    )
+                                },
+                                label = { Text(accent.label) },
+                                modifier = Modifier.testTag("accent_chip_${accent.name.lowercase()}")
                             )
                         }
                     }
@@ -552,6 +602,208 @@ fun SecurityAndIntegrationsScreen(
                             enabled = state.localPrefs.hasSlackWebhook && !state.isBusy
                         ) {
                             Text("Probar Slack")
+                        }
+                    }
+                }
+            }
+
+            // 4B. Modelos IA y APIs Externas (Sonar, GPT, Claude, Supabase, Stripe)
+            item {
+                val activeModel = AiModelOption.fromId(state.localPrefs.selectedModelId)
+                SectionCard(
+                    icon = Icons.Outlined.AutoAwesome,
+                    title = "Modelos IA y APIs Externas (Sonar, GPT, Claude, Supabase, Stripe)"
+                ) {
+                    Text(
+                        text = "Selecciona el motor de IA activo y conecta APIs reales cifradas en Keystore. Cuando generes apps full-stack, la IA utilizará tus credenciales reales de Supabase o Stripe si están configuradas.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        AiModelOption.entries.forEach { model ->
+                            FilterChip(
+                                selected = activeModel == model,
+                                onClick = { onSelectedModelChange(model) },
+                                label = {
+                                    val badgeSuffix = model.badge?.let { " [$it]" } ?: ""
+                                    Text("${model.shortLabel}$badgeSuffix")
+                                },
+                                modifier = Modifier.testTag("settings_model_chip_${model.name.lowercase()}")
+                            )
+                        }
+                    }
+
+                    OutlinedTextField(
+                        value = perplexityKeyInput,
+                        onValueChange = { perplexityKeyInput = it },
+                        label = {
+                            Text(
+                                if (state.localPrefs.hasPerplexityKey) {
+                                    "Perplexity Sonar API Key (Configurada · actualizar)"
+                                } else {
+                                    "Perplexity Sonar API Key (pplx-...)"
+                                }
+                            )
+                        },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            if (perplexityKeyInput.isNotBlank()) {
+                                onSaveExternalAiKey("perplexity", perplexityKeyInput.trim())
+                                perplexityKeyInput = ""
+                            }
+                        },
+                        enabled = perplexityKeyInput.isNotBlank()
+                    ) {
+                        Text("Guardar Perplexity Sonar")
+                    }
+
+                    OutlinedTextField(
+                        value = openAiKeyInput,
+                        onValueChange = { openAiKeyInput = it },
+                        label = {
+                            Text(
+                                if (state.localPrefs.hasOpenAiKey) {
+                                    "OpenAI API Key (Configurada · actualizar)"
+                                } else {
+                                    "OpenAI GPT-4.1 API Key (sk-...)"
+                                }
+                            )
+                        },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            if (openAiKeyInput.isNotBlank()) {
+                                onSaveExternalAiKey("openai", openAiKeyInput.trim())
+                                openAiKeyInput = ""
+                            }
+                        },
+                        enabled = openAiKeyInput.isNotBlank()
+                    ) {
+                        Text("Guardar OpenAI GPT")
+                    }
+
+                    OutlinedTextField(
+                        value = anthropicKeyInput,
+                        onValueChange = { anthropicKeyInput = it },
+                        label = {
+                            Text(
+                                if (state.localPrefs.hasAnthropicKey) {
+                                    "Anthropic Claude API Key (Configurada · actualizar)"
+                                } else {
+                                    "Anthropic Claude Sonnet 4 Key (sk-ant-...)"
+                                }
+                            )
+                        },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            if (anthropicKeyInput.isNotBlank()) {
+                                onSaveExternalAiKey("anthropic", anthropicKeyInput.trim())
+                                anthropicKeyInput = ""
+                            }
+                        },
+                        enabled = anthropicKeyInput.isNotBlank()
+                    ) {
+                        Text("Guardar Anthropic Claude")
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text("Base de datos y Auth nativa (Supabase)", style = MaterialTheme.typography.titleSmall)
+                    OutlinedTextField(
+                        value = supabaseUrlInput,
+                        onValueChange = { supabaseUrlInput = it },
+                        label = { Text("Supabase Project URL (https://xxx.supabase.co)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = supabaseKeyInput,
+                        onValueChange = { supabaseKeyInput = it },
+                        label = {
+                            Text(
+                                if (state.localPrefs.hasSupabaseKey) {
+                                    "Supabase Anon Key (Configurada · actualizar)"
+                                } else {
+                                    "Supabase Anon / Publishable Key"
+                                }
+                            )
+                        },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = {
+                                onSaveSupabaseConfig(supabaseUrlInput.trim(), supabaseKeyInput.ifBlank { null })
+                                supabaseKeyInput = ""
+                            },
+                            enabled = supabaseUrlInput.isNotBlank()
+                        ) {
+                            Text("Guardar Supabase")
+                        }
+                        Button(
+                            onClick = {
+                                onTestSupabase(supabaseUrlInput.trim(), supabaseKeyInput.ifBlank { null })
+                                supabaseKeyInput = ""
+                            },
+                            enabled = (supabaseUrlInput.isNotBlank() || state.localPrefs.supabaseUrl.isNotBlank()) && !state.isBusy
+                        ) {
+                            Text("Probar conexión")
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text("Pagos en apps generadas (Stripe)", style = MaterialTheme.typography.titleSmall)
+                    OutlinedTextField(
+                        value = stripeKeyInput,
+                        onValueChange = { stripeKeyInput = it },
+                        label = {
+                            Text(
+                                if (state.localPrefs.hasStripeKey) {
+                                    "Stripe API Key (Configurada · actualizar)"
+                                } else {
+                                    "Stripe Key (pk_live / pk_test / sk_...)"
+                                }
+                            )
+                        },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = {
+                                if (stripeKeyInput.isNotBlank()) {
+                                    onSaveExternalAiKey("stripe", stripeKeyInput.trim())
+                                    stripeKeyInput = ""
+                                }
+                            },
+                            enabled = stripeKeyInput.isNotBlank()
+                        ) {
+                            Text("Guardar Stripe")
+                        }
+                        Button(
+                            onClick = {
+                                onTestStripe(stripeKeyInput.ifBlank { null })
+                                stripeKeyInput = ""
+                            },
+                            enabled = (stripeKeyInput.isNotBlank() || state.localPrefs.hasStripeKey) && !state.isBusy
+                        ) {
+                            Text("Verificar Stripe")
                         }
                     }
                 }

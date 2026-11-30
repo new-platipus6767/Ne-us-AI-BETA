@@ -2,10 +2,13 @@ package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -23,10 +26,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChatBubble
+import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.FormatSize
 import androidx.compose.material.icons.outlined.Lock
@@ -41,8 +46,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
@@ -53,6 +56,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import com.example.ui.components.LiquidGlassNavItem
+import com.example.ui.components.NexusFramedLogo
+import com.example.ui.components.NexusLiquidGlassFloatingBar
+import com.example.ui.components.NexusLogoVariant
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -65,6 +72,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -74,6 +82,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.ai.VoiceAndSpeechManager
 import com.example.data.ai.VoiceIntentCommand
 import com.example.data.model.WorkspaceMode
+import com.example.ui.theme.AccentTheme
 import com.example.ui.theme.LocalNexusColors
 import com.example.ui.theme.NexusTheme
 import com.example.ui.theme.ThemeMode
@@ -90,10 +99,11 @@ private enum class NexusDestination(
 ) {
     EXPLORE("Chat", Icons.Filled.ChatBubble, Icons.Outlined.ChatBubbleOutline, "nav_explore"),
     LIBRARY("Archivo", Icons.Filled.Folder, Icons.Outlined.Folder, "nav_library"),
+    CODE("Código", Icons.Filled.Code, Icons.Outlined.Code, "nav_code"),
     SETTINGS("Ajustes", Icons.Filled.Settings, Icons.Outlined.Settings, "nav_settings")
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun AuthenticatedNexusApp(
     currentUserId: String,
@@ -157,7 +167,7 @@ fun AuthenticatedNexusApp(
     LaunchedEffect(workspaceState.latestCodeSnippet?.eventId) {
         val snippet = workspaceState.latestCodeSnippet
         if (snippet != null) {
-            studioVm.importCodeFromChat(snippet.code, snippet.language, silent = true)
+            studioVm.importCodeFromChat(snippet.code, snippet.language, files = snippet.files, silent = true)
         }
     }
 
@@ -167,6 +177,7 @@ fun AuthenticatedNexusApp(
 
     NexusTheme(
         themeMode = securityState.localPrefs.themeMode,
+        accentTheme = securityState.localPrefs.accentTheme,
         fontScaleMultiplier = securityState.localPrefs.fontScale,
         highContrastMode = securityState.localPrefs.highContrastMode
     ) {
@@ -205,7 +216,10 @@ fun AuthenticatedNexusApp(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Text("NE><US AI", style = MaterialTheme.typography.titleLarge)
+                                    NexusFramedLogo(
+                                        variant = NexusLogoVariant.HORIZONTAL,
+                                        showAiTag = true
+                                    )
                                     if (!isCloudAuthenticated) {
                                         Surface(
                                             shape = CircleShape,
@@ -291,27 +305,21 @@ fun AuthenticatedNexusApp(
                 },
                 bottomBar = {
                     if (!useRail) {
-                        NavigationBar(
-                            containerColor = MaterialTheme.colorScheme.surface,
-                            tonalElevation = 0.dp,
-                            windowInsets = WindowInsets.navigationBars
-                        ) {
-                            NexusDestination.entries.forEachIndexed { idx, dest ->
-                                val selected = selectedTab == idx
-                                NavigationBarItem(
-                                    selected = selected,
-                                    onClick = { selectedTab = idx },
-                                    icon = {
-                                        Icon(
-                                            imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                            contentDescription = dest.label
-                                        )
-                                    },
-                                    label = { Text(dest.label) },
-                                    modifier = Modifier.testTag(dest.tag)
+                        val navItems = remember {
+                            NexusDestination.entries.map { dest ->
+                                LiquidGlassNavItem(
+                                    label = dest.label,
+                                    selectedIcon = dest.selectedIcon,
+                                    unselectedIcon = dest.unselectedIcon,
+                                    tag = dest.tag
                                 )
                             }
                         }
+                        NexusLiquidGlassFloatingBar(
+                            items = navItems,
+                            selectedIndex = selectedTab,
+                            onSelect = { selectedTab = it }
+                        )
                     }
                 }
             ) { innerPadding ->
@@ -361,6 +369,13 @@ fun AuthenticatedNexusApp(
                                 onSelectMode = { workspaceVm.setMode(it) },
                                 onSelectAspect = { workspaceVm.setImageAspect(it) },
                                 onAddAttachments = { workspaceVm.addAttachmentsFromUris(it) },
+                                onAddDroppedAttachments = { uris, onDone ->
+                                    workspaceVm.addAttachmentsFromUris(uris, onDone)
+                                },
+                                onAddBitmapAttachment = { bmp ->
+                                    workspaceVm.addBitmapAttachment(bmp)
+                                },
+                                onGetThreadMarkdown = { workspaceVm.buildActiveThreadMarkdown() },
                                 onRemoveAttachment = { workspaceVm.removeAttachment(it) },
                                 onSubmitPrompt = { prompt ->
                                     workspaceVm.submitPrompt(
@@ -368,7 +383,8 @@ fun AuthenticatedNexusApp(
                                         studioCode = studioState.code,
                                         studioLanguage = studioState.language,
                                         studioProjectName = studioState.projectName,
-                                        studioVersion = studioState.currentVersion
+                                        studioVersion = studioState.currentVersion,
+                                        studioFiles = studioState.files
                                     )
                                 },
                                 onRetryWithFlash = { workspaceVm.retryWithFlash() },
@@ -395,12 +411,26 @@ fun AuthenticatedNexusApp(
                                         projectName = studioState.projectName,
                                         language = langOverride?.ifBlank { studioState.language } ?: studioState.language,
                                         version = studioState.currentVersion,
-                                        code = codeOverride ?: studioState.code
+                                        code = codeOverride ?: studioState.code,
+                                        extraFiles = if (codeOverride == null) {
+                                            studioState.files.associate { it.path to it.content }
+                                        } else {
+                                            emptyMap()
+                                        }
                                     )
                                 },
                                 onAttachArtifact = { artifact ->
                                     workspaceVm.attachGeneratedArtifact(artifact)
                                 },
+                                onSelectModel = { workspaceVm.setSelectedModel(it) },
+                                onToggleWebSearch = { workspaceVm.setWebSearchEnabled(it) },
+                                onToggleDeepResearch = { workspaceVm.setDeepResearchEnabled(it) },
+                                onSelectSpace = { workspaceVm.selectSpace(it) },
+                                onCreateSpace = { name, instr -> workspaceVm.createSpace(name, instr) },
+                                onSelectFile = { studioVm.selectFile(it) },
+                                onCreateFile = { studioVm.createFile(it) },
+                                onDeleteFile = { studioVm.deleteFile(it) },
+                                onSelectVisualElement = { studioVm.setSelectedVisualElement(it) },
                                 onVoiceCommand = { cmd ->
                                     when (cmd) {
                                         is VoiceIntentCommand.SwitchTab -> selectedTab = cmd.tabIndex.coerceIn(0, 2)
@@ -445,9 +475,28 @@ fun AuthenticatedNexusApp(
                                     workspaceVm.setMode(WorkspaceMode.CODE)
                                     openEditorNonce++
                                     selectedTab = 0
-                                }
+                                },
+                                spaces = workspaceState.spaces,
+                                activeSpaceId = workspaceState.activeSpaceId,
+                                onSelectSpace = { workspaceVm.selectSpace(it) },
+                                onCreateSpace = { name, instr -> workspaceVm.createSpace(name, instr) },
+                                onDeleteSpace = { workspaceVm.deleteSpace(it) }
                             )
-                            2 -> SecurityAndIntegrationsScreen(
+                            2 -> CodeStudioScreen(
+                                state = studioState,
+                                onCodeChange = { studioVm.updateCode(it) },
+                                onUndo = { studioVm.undoCode() },
+                                onSetProjectMeta = { n, l -> studioVm.setProjectMeta(n, l) },
+                                onCreateNewProject = { n, l -> studioVm.createNewProject(n, l) },
+                                onCommitVersion = { tag, msg -> studioVm.commitSnapshot(tag, msg) },
+                                onRestoreRevision = { studioVm.restoreRevision(it) },
+                                onExportToGitHub = { repo, path, msg -> studioVm.exportToGitHub(repo, path, msg) },
+                                onDeployToVercel = { proj -> studioVm.deployToVercel(proj) },
+                                onAddConsoleLog = { studioVm.addConsoleLog(it) },
+                                onClearConsole = { studioVm.clearConsoleLogs() },
+                                onClearBanners = { studioVm.clearBanners() }
+                            )
+                            3 -> SecurityAndIntegrationsScreen(
                                 state = securityState,
                                 userEmail = userEmail,
                                 isCloudAuthenticated = isCloudAuthenticated,
@@ -471,7 +520,13 @@ fun AuthenticatedNexusApp(
                                 onTestSlackAlert = { securityVm.sendTestSlackAlert() },
                                 onAcknowledgeAlert = { securityVm.acknowledgeAlert(it) },
                                 onClearMessages = { securityVm.clearMessages() },
-                                onSignOut = onSignOut
+                                onSignOut = onSignOut,
+                                onAccentThemeChange = { securityVm.setAccentTheme(it) },
+                                onSelectedModelChange = { securityVm.setSelectedModelId(it.modelId) },
+                                onSaveExternalAiKey = { provider, key -> securityVm.saveExternalAiKey(provider, key) },
+                                onSaveSupabaseConfig = { url, anon -> securityVm.saveSupabaseConfig(url, anon) },
+                                onTestSupabase = { url, anon -> securityVm.testSupabaseConnection(url, anon) },
+                                onTestStripe = { key -> securityVm.testStripeKey(key) }
                             )
                         }
                     }
@@ -500,13 +555,33 @@ fun AuthenticatedNexusApp(
                             FilterChip(
                                 selected = prefs.themeMode == ThemeMode.DARK,
                                 onClick = { securityVm.setThemeMode(ThemeMode.DARK) },
-                                label = { Text("Negro / Blanco") }
+                                label = { Text("Oscuro") }
                             )
                             FilterChip(
                                 selected = prefs.themeMode == ThemeMode.LIGHT,
                                 onClick = { securityVm.setThemeMode(ThemeMode.LIGHT) },
-                                label = { Text("Blanco / Negro") }
+                                label = { Text("Claro") }
                             )
+                        }
+                        Text("Paleta de Color", style = MaterialTheme.typography.titleSmall)
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            AccentTheme.entries.forEach { accent ->
+                                FilterChip(
+                                    selected = prefs.accentTheme == accent,
+                                    onClick = { securityVm.setAccentTheme(accent) },
+                                    leadingIcon = {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(10.dp)
+                                                .background(Color(accent.swatchHex), CircleShape)
+                                        )
+                                    },
+                                    label = { Text(accent.label, style = MaterialTheme.typography.labelSmall) }
+                                )
+                            }
                         }
                         Row(
                             modifier = Modifier.fillMaxWidth(),

@@ -362,7 +362,7 @@ class AuthSecurityViewModel(
     fun setAccentTheme(accent: AccentTheme) {
         viewModelScope.launch {
             localPrefs.setAccentTheme(accent)
-            _statusMessage.value = "Tema de color ${accent.displayName} aplicado."
+            _statusMessage.value = "Tema de color ${accent.label} aplicado."
         }
     }
 

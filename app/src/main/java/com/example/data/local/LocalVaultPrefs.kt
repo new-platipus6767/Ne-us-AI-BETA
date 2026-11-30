@@ -17,8 +17,8 @@ import javax.crypto.SecretKey
 private val Context.nexusDataStore by preferencesDataStore(name = "nexus_ai_vault_prefs")
 
 data class LocalSecurityPrefsSnapshot(
-    val themeMode: ThemeMode = ThemeMode.DARK,
-    val accentTheme: AccentTheme = AccentTheme.CLASSIC,
+    val themeMode: ThemeMode = ThemeMode.LIGHT,
+    val accentTheme: AccentTheme = AccentTheme.BLUE,
     val fontScale: Float = 1.0f,
     val highContrastMode: Boolean = true,
     val forcedOfflineMode: Boolean = false,
@@ -75,10 +75,10 @@ class LocalVaultPrefs(private val context: Context) {
 
     fun observeSnapshot(uid: String): Flow<LocalSecurityPrefsSnapshot> =
         context.nexusDataStore.data.map { prefs ->
-            val modeStr = prefs[Keys.THEME_MODE] ?: ThemeMode.DARK.name
-            val mode = ThemeMode.entries.firstOrNull { it.name == modeStr } ?: ThemeMode.DARK
-            val accentStr = prefs[Keys.ACCENT_THEME] ?: AccentTheme.CLASSIC.name
-            val accent = AccentTheme.entries.firstOrNull { it.name == accentStr } ?: AccentTheme.CLASSIC
+            val modeStr = prefs[Keys.THEME_MODE] ?: ThemeMode.LIGHT.name
+            val mode = ThemeMode.entries.firstOrNull { it.name == modeStr } ?: ThemeMode.LIGHT
+            val accentStr = prefs[Keys.ACCENT_THEME] ?: AccentTheme.BLUE.name
+            val accent = AccentTheme.entries.firstOrNull { it.name == accentStr } ?: AccentTheme.BLUE
             LocalSecurityPrefsSnapshot(
                 themeMode = mode,
                 accentTheme = accent,

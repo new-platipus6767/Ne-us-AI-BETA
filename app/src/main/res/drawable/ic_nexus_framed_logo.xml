@@ -1,0 +1,84 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="340dp"
+    android:height="90dp"
+    android:viewportWidth="340"
+    android:viewportHeight="90">
+
+    <!-- Outer Box Border -->
+    <path
+        android:strokeColor="#3B82F6"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:fillColor="#153B82F6"
+        android:pathData="M 18,8 L 322,8 A 10,10 0 0 1 332,18 L 332,72 A 10,10 0 0 1 322,82 L 18,82 A 10,10 0 0 1 8,72 L 8,18 A 10,10 0 0 1 18,8 Z" />
+
+    <!-- Letterforms N, E, >, <, U, S -->
+    <!-- N -->
+    <path
+        android:strokeColor="#2563EB"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 32,63 L 32,27 L 60,63 L 60,27" />
+
+    <!-- E -->
+    <path
+        android:strokeColor="#2563EB"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 100,27 L 76,27 L 76,63 L 100,63 M 76,45 L 94,45" />
+
+    <!-- > -->
+    <path
+        android:strokeColor="#2563EB"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 116,32 L 138,45 L 116,58" />
+
+    <!-- < -->
+    <path
+        android:strokeColor="#2563EB"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 166,32 L 144,45 L 166,58" />
+
+    <!-- U -->
+    <path
+        android:strokeColor="#2563EB"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 182,27 L 182,53 C 182,63 210,63 210,53 L 210,27" />
+
+    <!-- S -->
+    <path
+        android:strokeColor="#2563EB"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 248,34 C 248,26 226,25 226,36 C 226,47 248,45 248,55 C 248,65 224,64 224,55" />
+
+    <!-- AI Tag Background -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M 276,27 L 310,27 A 8,8 0 0 1 318,35 L 318,55 A 8,8 0 0 1 310,63 L 276,63 A 8,8 0 0 1 268,55 L 268,35 A 8,8 0 0 1 276,27 Z" />
+
+    <!-- AI Tag Letter A -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 277,57 L 286,33 L 295,57 M 280,50 L 292,50" />
+
+    <!-- AI Tag Letter I -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M 304,33 L 304,57" />
+</vector>

@@ -218,8 +218,8 @@ private val NexusShapes = Shapes(
 
 @Composable
 fun NexusTheme(
-    themeMode: ThemeMode = ThemeMode.DARK,
-    accentTheme: AccentTheme = AccentTheme.CLASSIC,
+    themeMode: ThemeMode = ThemeMode.LIGHT,
+    accentTheme: AccentTheme = AccentTheme.BLUE,
     fontScaleMultiplier: Float = 1.0f,
     highContrastMode: Boolean = true,
     content: @Composable () -> Unit

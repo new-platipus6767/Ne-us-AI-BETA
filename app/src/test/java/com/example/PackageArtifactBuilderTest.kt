@@ -148,4 +148,56 @@ class PackageArtifactBuilderTest {
         }
         tempDir.deleteRecursively()
     }
+
+    @Test
+    fun generatedMultiFileZipAndApkIncludeExtraFiles() {
+        val tempDir = File.createTempFile("nexus_multifile_pkg", "").apply {
+            delete()
+            mkdirs()
+        }
+        val extra = mapOf(
+            "src/App.tsx" to "export default function App() { return <h1>Multi</h1>; }",
+            "supabase/schema.sql" to "create table users (id uuid primary key);"
+        )
+
+        val builtZip = PackageArtifactBuilder.buildArtifactBytes(
+            projectName = "FullStack App",
+            slug = "fullstack_app",
+            packageId = "com.nexusai.fullstack_app",
+            cleanLang = "tsx",
+            version = 3L,
+            code = extra.getValue("src/App.tsx"),
+            format = ArtifactFormat.ZIP,
+            keystoreDir = File(tempDir, "keystore"),
+            extraFiles = extra
+        )
+        val zipFile = File(tempDir, "fullstack_v3.zip").apply { writeBytes(builtZip.bytes) }
+        JarFile(zipFile, false).use { jar ->
+            assertTrue(jar.getJarEntry("src/App.tsx") != null)
+            assertTrue(jar.getJarEntry("supabase/schema.sql") != null)
+        }
+
+        val builtApk = PackageArtifactBuilder.buildArtifactBytes(
+            projectName = "FullStack App",
+            slug = "fullstack_app",
+            packageId = "com.nexusai.fullstack_app",
+            cleanLang = "tsx",
+            version = 3L,
+            code = "<!DOCTYPE html><html><body>OK</body></html>",
+            format = ArtifactFormat.APK,
+            keystoreDir = File(tempDir, "keystore"),
+            extraFiles = extra
+        )
+        val apkFile = File(tempDir, "fullstack_v3.apk").apply { writeBytes(builtApk.bytes) }
+        JarFile(apkFile, true).use { jar ->
+            val tsxEntry = jar.getJarEntry("assets/src/src/App.tsx")
+            val sqlEntry = jar.getJarEntry("assets/src/supabase/schema.sql")
+            assertTrue(tsxEntry != null)
+            assertTrue(sqlEntry != null)
+            // Read entry streams so JarFile verifies v1 signatures on extraFiles too
+            assertTrue(jar.getInputStream(tsxEntry).readBytes().isNotEmpty())
+            assertTrue(jar.getInputStream(sqlEntry).readBytes().isNotEmpty())
+        }
+        tempDir.deleteRecursively()
+    }
 }

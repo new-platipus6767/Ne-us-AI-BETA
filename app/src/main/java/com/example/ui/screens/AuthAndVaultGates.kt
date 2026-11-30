@@ -44,6 +44,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
+import com.example.ui.components.NexusFramedLogo
+import com.example.ui.components.NexusLogoVariant
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -243,21 +245,21 @@ fun NexusAuthScreen(
         ) {
             Image(
                 painter = painterResource(id = R.drawable.ic_nexus_brand_logo),
-                contentDescription = "Logotipo NE><US AI",
+                contentDescription = "Logotipo principal de acceso",
                 modifier = Modifier
+                    .padding(top = 12.dp)
                     .size(92.dp)
                     .clip(CircleShape),
                 contentScale = ContentScale.Crop
             )
 
+            NexusFramedLogo(
+                variant = NexusLogoVariant.HORIZONTAL,
+                showAiTag = true,
+                modifier = Modifier.padding(top = 2.dp, bottom = 2.dp)
+            )
+
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = "NE><US AI",
-                    style = MaterialTheme.typography.displayLarge,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.semantics { heading() }
-                )
-                Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = "Investigación, análisis de datos en tiempo real, generación de imagen y estudio de código profesional.",
                     style = MaterialTheme.typography.bodyLarge,

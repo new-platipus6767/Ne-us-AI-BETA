@@ -19,6 +19,7 @@ import com.example.security.configureAppCheck
 import com.example.ui.screens.AuthenticatedNexusApp
 import com.example.ui.screens.NexusAuthScreen
 import com.example.ui.screens.signOutNexus
+import com.example.ui.theme.AccentTheme
 import com.example.ui.theme.NexusTheme
 import com.example.ui.theme.ThemeMode
 import com.google.firebase.Firebase
@@ -86,7 +87,7 @@ private fun NexusRootNavigation(auth: FirebaseAuth = Firebase.auth) {
             }
         }
         else -> {
-            NexusTheme(themeMode = ThemeMode.DARK) {
+            NexusTheme(themeMode = ThemeMode.LIGHT, accentTheme = AccentTheme.BLUE) {
                 NexusAuthScreen(
                     onAuthSuccess = { isDeveloperMode = false },
                     onDeveloperBypass = { isDeveloperMode = true }

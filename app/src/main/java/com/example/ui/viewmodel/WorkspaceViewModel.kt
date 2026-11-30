@@ -403,12 +403,15 @@ class WorkspaceViewModel(
         val cleanName = name.trim()
         if (cleanName.isBlank()) return
         viewModelScope.launch {
+            val now = System.currentTimeMillis()
             val space = SpaceEntity(
                 id = "space_${UUID.randomUUID().toString().take(10)}",
                 userId = currentUserId,
                 name = cleanName.take(60),
+                description = "",
                 customInstructions = customInstructions.trim().take(2000),
-                updatedAtMillis = System.currentTimeMillis()
+                createdAtMillis = now,
+                updatedAtMillis = now
             )
             offlineDao.upsertSpace(space)
             _activeSpaceId.value = space.id
@@ -436,12 +439,59 @@ class WorkspaceViewModel(
         _streamStatusNote.value = ""
     }
 
-    fun addAttachmentsFromUris(uris: List<Uri>) {
-        if (uris.isEmpty()) return
+    fun addAttachmentsFromUris(uris: List<Uri>, onProcessed: () -> Unit = {}) {
+        if (uris.isEmpty()) {
+            onProcessed()
+            return
+        }
         viewModelScope.launch {
-            val processed = AttachmentProcessor.processUris(appContext, uris)
-            if (processed.isNotEmpty()) {
-                _attachments.value = _attachments.value + processed
+            try {
+                val processed = AttachmentProcessor.processUris(appContext, uris)
+                if (processed.isNotEmpty()) {
+                    _attachments.value = _attachments.value + processed
+                    if (_mode.value == WorkspaceMode.IMAGE && _editingBitmap.value == null) {
+                        processed.firstOrNull { it.bitmap != null }?.bitmap?.let {
+                            _editingBitmap.value = it
+                        }
+                    }
+                }
+            } finally {
+                onProcessed()
+            }
+        }
+    }
+
+    fun addBitmapAttachment(bitmap: Bitmap, name: String = "foto_${System.currentTimeMillis()}.png") {
+        val processed = AttachmentProcessor.fromBitmap(bitmap, name)
+        _attachments.value = _attachments.value + processed
+        if (_mode.value == WorkspaceMode.IMAGE && _editingBitmap.value == null) {
+            _editingBitmap.value = processed.bitmap
+        }
+    }
+
+    fun buildActiveThreadMarkdown(): String {
+        val msgs = uiState.value.messages
+        val activeTitle = uiState.value.threads.firstOrNull { it.id == _activeThreadId.value }?.title
+            ?: "Conversación NE><US AI"
+        return buildString {
+            appendLine("# $activeTitle")
+            appendLine()
+            msgs.forEach { msg ->
+                val who = if (msg.role == "USER") "Usuario" else "NE><US AI"
+                appendLine("## $who")
+                if (msg.attachmentNames.isNotEmpty()) {
+                    appendLine("_Adjuntos: ${msg.attachmentNames.joinToString(", ")}_")
+                    appendLine()
+                }
+                appendLine(msg.content)
+                if (msg.citations.isNotEmpty()) {
+                    appendLine()
+                    appendLine("**Fuentes:**")
+                    msg.citations.forEach { c -> appendLine("- [${c.index}] ${c.title}: ${c.url}") }
+                }
+                appendLine()
+                appendLine("---")
+                appendLine()
             }
         }
     }
@@ -560,7 +610,8 @@ class WorkspaceViewModel(
         studioLanguage: String = "html",
         studioProjectName: String = "nexus-app",
         studioVersion: Long = 1L,
-        studioFiles: List<ProjectFile> = emptyList()
+        studioFiles: List<ProjectFile> = emptyList(),
+        overrideModel: AiModelOption? = null
     ) {
         val prompt = rawPrompt.trim()
         val currentAttachments = _attachments.value
@@ -576,7 +627,7 @@ class WorkspaceViewModel(
             val isE2ee = key != null
             val activeMode = _mode.value
             val prefsSnap = localPrefsSnapshotFlow.first()
-            val activeModel = AiModelOption.fromId(prefsSnap.selectedModelId)
+            val activeModel = overrideModel ?: AiModelOption.fromId(prefsSnap.selectedModelId)
             val webSearch = prefsSnap.webSearchEnabled
             val deepResearch = prefsSnap.deepResearchEnabled
             val activeSpace = uiState.value.spaces.firstOrNull { it.id == _activeSpaceId.value }
@@ -828,7 +879,7 @@ class WorkspaceViewModel(
             ?: uiState.value.messages.lastOrNull { it.role == "USER" }?.content
         if (!prompt.isNullOrBlank()) {
             _streamState.value = StreamUiState.Idle
-            submitPrompt(prompt)
+            submitPrompt(prompt, overrideModel = AiModelOption.FLASH)
         }
     }
 

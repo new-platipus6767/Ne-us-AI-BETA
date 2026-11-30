@@ -786,11 +786,13 @@ class CodeStudioViewModel(
                         )
                     }
                 }
+                val previewHtml = NexusProjectBundle.buildRunnableWebPreview(currentFiles, targetProject)
                 val res = if (deployMap.size > 1) {
                     devOpsRepo.deployMultiFileToVercel(
                         token = token,
                         projectName = targetProject,
-                        files = deployMap
+                        files = deployMap,
+                        fallbackPreviewHtml = previewHtml
                     )
                 } else {
                     val only = deployMap.entries.first()
