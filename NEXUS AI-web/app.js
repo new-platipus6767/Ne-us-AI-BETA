@@ -1,4 +1,4 @@
-import { NexusCloud } from "./firebase-cloud.js";
+import { NexusCloud } from "./firebase-cloud.js?v=3";
 
 const STORAGE_KEY = "nexus_ai_web_state_v2";
 
@@ -920,6 +920,23 @@ document.querySelectorAll(".tool-card").forEach((card) => {
   });
 });
 
+const webRecaptchaInput = document.getElementById("web-recaptcha-input");
+if (webRecaptchaInput) {
+  webRecaptchaInput.value = localStorage.getItem("nexus_web_recaptcha_key") || "";
+}
+const btnSaveRecaptcha = document.getElementById("btn-save-recaptcha");
+if (btnSaveRecaptcha) {
+  btnSaveRecaptcha.addEventListener("click", () => {
+    const val = (webRecaptchaInput?.value || "").trim();
+    if (val) {
+      localStorage.setItem("nexus_web_recaptcha_key", val);
+    } else {
+      localStorage.removeItem("nexus_web_recaptcha_key");
+    }
+    window.location.reload();
+  });
+}
+
 // Firebase Auth listener
 NexusCloud.init((user) => {
   cloudUser = user;
@@ -931,10 +948,6 @@ NexusCloud.init((user) => {
   syncAuthView();
   renderMessages();
 });
-
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
-}
 
 // Init
 applyTheme();

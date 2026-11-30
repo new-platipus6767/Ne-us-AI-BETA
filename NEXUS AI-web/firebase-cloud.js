@@ -42,7 +42,6 @@ const FIREBASE_CONFIG = {
 
 const FIRESTORE_DATABASE_ID =
   "ai-studio-android-nexusai-789801b0-9ecc-42d1-a9de-3f957a35ffc7";
-const RECAPTCHA_SITE_KEY = "6LfcZzUuAAAAAMOz2yxwF9AAZkmh23SnU4gaKYhl";
 
 let app = null;
 let auth = null;
@@ -55,17 +54,22 @@ function ensureInitialized() {
     app = initializeApp(FIREBASE_CONFIG);
     auth = getAuth(app);
     db = getFirestore(app, FIRESTORE_DATABASE_ID);
-    if (!appCheckInitAttempted) {
+
+    // Solo inicializar App Check Web si existe una Web Site Key de reCAPTCHA Enterprise
+    // (La clave de firebase_applet_config.xml es solo para Android y da HTTP 400 en navegadores)
+    const webRecaptchaKey = (localStorage.getItem("nexus_web_recaptcha_key") || "").trim();
+    if (webRecaptchaKey && !appCheckInitAttempted) {
       appCheckInitAttempted = true;
       try {
         initializeAppCheck(app, {
-          provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+          provider: new ReCaptchaEnterpriseProvider(webRecaptchaKey),
           isTokenAutoRefreshEnabled: true
         });
       } catch (err) {
-        console.warn("AppCheck init warning:", err);
+        console.warn("AppCheck Web init warning:", err);
       }
     }
+
     ai = getAI(app, { backend: new GoogleAIBackend() });
   }
   return { app, auth, db, ai };
@@ -204,7 +208,10 @@ export const NexusCloud = {
     const { db: fbDb } = ensureInitialized();
     const uid = user.uid;
     const tid = sanitizeId(thread.id, "thr");
-    const mid = sanitizeId(message.id || `msg_${Date.now()}_${Math.floor(Math.random() * 999)}`, "msg");
+    const mid = sanitizeId(
+      message.id || `msg_${Date.now()}_${Math.floor(Math.random() * 999)}`,
+      "msg"
+    );
 
     const threadRef = doc(fbDb, "users", uid, "threads", tid);
     const threadSnap = await getDoc(threadRef);
@@ -336,7 +343,9 @@ export const NexusCloud = {
         .slice(-6)
         .map((m) => `${m.role === "user" ? "Usuario" : "NE><US AI"}: ${m.content}`)
         .join("\n");
-      parts.push({ text: `Historial reciente:\n${contextText}\n\nConsulta actual (${mode}): ${promptText}` });
+      parts.push({
+        text: `Historial reciente:\n${contextText}\n\nConsulta actual (${mode}): ${promptText}`
+      });
     } else {
       parts.push({ text: `[Modo ${mode}] ${promptText}` });
     }
@@ -373,7 +382,6 @@ export const NexusCloud = {
         }
       } catch (err) {
         lastError = err;
-        // Stop immediately on auth / App Check rejection instead of retrying models
         const msg = String(err?.message || err || "");
         if (/401|403|app check|unauthenticated|permission/i.test(msg)) {
           throw err;

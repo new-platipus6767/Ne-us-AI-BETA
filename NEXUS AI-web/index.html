@@ -270,6 +270,13 @@
               <input id="server-url-input" type="url" placeholder="https://tu-servidor-nexus.onrender.com (opcional)" autocomplete="off" />
               <button id="btn-save-server-url" class="btn-primary-sm" type="button">Conectar</button>
             </div>
+            <p class="muted-text" style="margin-top:10px;">
+              Opcional: Web reCAPTCHA Enterprise Site Key si activaste App Check Web en Firebase Console:
+            </p>
+            <div class="api-key-row">
+              <input id="web-recaptcha-input" type="text" placeholder="Site key Web de App Check (opcional)" autocomplete="off" />
+              <button id="btn-save-recaptcha" class="btn-secondary" type="button">Guardar</button>
+            </div>
           </div>
 
           <div class="settings-card liquid-glass-panel">
@@ -339,7 +346,7 @@
     </div>
   </div>
 
-  <script type="module" src="firebase-cloud.js"></script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="firebase-cloud.js?v=3"></script>
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>
