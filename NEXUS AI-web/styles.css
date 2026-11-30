@@ -214,6 +214,18 @@ html, body {
   gap: 10px;
 }
 
+.auth-error {
+  margin: 0;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #b91c1c;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
 .auth-code-row {
   display: flex;
   gap: 8px;

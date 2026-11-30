@@ -31,36 +31,38 @@
         class="framed-logo-hero"
       />
       <p class="auth-subtitle">
-        Investigación, análisis de datos en tiempo real, estudio de código con vista previa en vivo y bóveda local.
+        Investigación, análisis de datos en tiempo real, estudio de código en vivo y sincronización directa en servidor Cloud.
       </p>
 
       <div class="feature-list">
         <div class="feature-item">
           <span class="feature-icon" aria-hidden="true">✦</span>
           <div>
-            <strong>Motor Multimodal &amp; Drag-and-Drop</strong>
-            <p>Suelta imágenes o archivos, dicta por voz y usa herramientas rápidas.</p>
+            <strong>Firebase AI Logic Integrado</strong>
+            <p>Sin pedir claves locales: conectado al motor Gemini en la nube.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon" aria-hidden="true">☁️</span>
+          <div>
+            <strong>Guardado en Servidor (Firestore &amp; Node)</strong>
+            <p>Tus chats, proyectos de código y ajustes se guardan en el servidor.</p>
           </div>
         </div>
         <div class="feature-item">
           <span class="feature-icon" aria-hidden="true">&lt;/&gt;</span>
           <div>
-            <strong>Code Studio + Live Preview</strong>
-            <p>Edita HTML/CSS/JS o React en vivo con consola y descarga de paquetes.</p>
-          </div>
-        </div>
-        <div class="feature-item">
-          <span class="feature-icon" aria-hidden="true">🔒</span>
-          <div>
-            <strong>Tema Claro Azul · Liquid Glass</strong>
-            <p>Interfaz translúcida sincronizada con la app Android.</p>
+            <strong>Code Studio + Liquid Glass</strong>
+            <p>Edita HTML/CSS/JS en vivo y arrastra imágenes o archivos al chat.</p>
           </div>
         </div>
       </div>
 
+      <p id="auth-error-banner" class="auth-error hidden"></p>
+
       <div class="auth-actions">
         <button id="btn-enter-google" class="btn-primary" type="button">
-          Entrar al Workspace
+          Continuar con Google (Servidor Cloud)
         </button>
         <div class="auth-code-row">
           <input
@@ -88,7 +90,7 @@
           class="framed-logo-topbar"
         />
         <span id="dev-badge" class="pill-badge hidden">DEV</span>
-        <span id="status-badge" class="status-badge online">Online</span>
+        <span id="sync-badge" class="status-badge online">☁️ Servidor</span>
       </div>
       <div class="top-bar-actions">
         <button id="btn-quick-theme" class="icon-btn" title="Tema y apariencia" aria-label="Cambiar tema y apariencia">
@@ -97,7 +99,7 @@
         <button id="btn-tools-open" class="icon-btn" title="Herramientas" aria-label="Abrir herramientas">
           <span>✨</span>
         </button>
-        <button id="btn-alerts" class="icon-btn" title="Alertas del sistema" aria-label="Ver alertas del sistema">
+        <button id="btn-alerts" class="icon-btn" title="Estado del servidor" aria-label="Estado del servidor">
           <span>🔔</span>
           <span id="alerts-count" class="badge-dot hidden">0</span>
         </button>
@@ -120,9 +122,10 @@
         <!-- Sub-controls Strip -->
         <div class="sub-strip">
           <select id="model-select" class="sub-chip" aria-label="Modelo de IA">
-            <option value="gemini-2.5-flash">Flash 3.8</option>
-            <option value="gemini-2.5-pro">Pro 3.8</option>
-            <option value="gemini-2.0-flash-lite">Lite 3.5</option>
+            <option value="gemini-3.8-flash">Flash 3.8</option>
+            <option value="gemini-3.8-flash-thinking">Think 3.8</option>
+            <option value="gemini-3.5-flash-lite">Lite 3.5</option>
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
           </select>
           <button id="btn-web-search" class="sub-chip toggleable" type="button">🌐 Búsqueda + citas</button>
           <button id="btn-deep-research" class="sub-chip toggleable" type="button">🔎 Deep Research</button>
@@ -131,7 +134,7 @@
 
         <!-- Chat Scroll Area + Drag Drop Zone -->
         <div id="chat-drop-zone" class="chat-scroll-area">
-          <!-- Post-login Empty State (No duplicate center logo per user request) -->
+          <!-- Post-login Empty State (No duplicate center logo) -->
           <div id="empty-chat-state" class="empty-chat-state">
             <h1 id="empty-greeting">¡Hola! Qué bueno verte por aquí</h1>
             <p id="empty-subtitle">
@@ -186,7 +189,7 @@
       <section id="view-library" class="tab-view" aria-label="Archivo y Conversaciones">
         <div class="section-header">
           <h2>Archivo &amp; Conversaciones</h2>
-          <p>Historial local guardado automáticamente en tu navegador.</p>
+          <p id="library-sync-subtitle">Sincronizado con el servidor y disponible en tu dispositivo.</p>
         </div>
         <div id="library-threads-list" class="card-grid"></div>
       </section>
@@ -199,6 +202,7 @@
             <button id="studio-tab-preview" class="sub-chip" type="button">▶️ Live Preview</button>
           </div>
           <div class="studio-actions">
+            <button id="btn-studio-save-cloud" class="sub-chip" type="button">☁️ Guardar</button>
             <button id="btn-studio-reset" class="sub-chip" type="button">Plantilla</button>
             <button id="btn-studio-download" class="btn-primary-sm" type="button">⬇ Descargar HTML</button>
           </div>
@@ -218,10 +222,10 @@
       </section>
 
       <!-- TAB 3: AJUSTES / SETTINGS -->
-      <section id="view-settings" class="tab-view" aria-label="Ajustes y Conexión">
+      <section id="view-settings" class="tab-view" aria-label="Ajustes y Servidor">
         <div class="section-header">
-          <h2>Ajustes &amp; Apariencia</h2>
-          <p>Tema claro azul y barra Liquid Glass activos por defecto.</p>
+          <h2>Ajustes &amp; Servidor</h2>
+          <p>Tema claro azul, barra Liquid Glass y guardado en servidor activos.</p>
         </div>
 
         <div class="settings-stack">
@@ -251,18 +255,25 @@
           </div>
 
           <div class="settings-card liquid-glass-panel">
-            <h3>Conexión API Gemini (Opcional)</h3>
-            <p class="muted-text">
-              Introduce tu clave de Gemini API si quieres respuestas reales de IA directamente desde este navegador. Se guarda solo en localStorage.
+            <h3>Servidor &amp; Sincronización Cloud</h3>
+            <p id="cloud-status-detail" class="muted-text">
+              Conectado a Firebase (gen-lang-client-0170236143) para IA y guardado en Cloud Firestore.
+            </p>
+            <div class="setting-row">
+              <span id="google-account-label">Cuenta Google</span>
+              <button id="btn-connect-google" class="btn-primary-sm" type="button">Conectar con Google</button>
+            </div>
+            <p class="muted-text" style="margin-top:8px;">
+              Opcional: si desplegaste <code>server.js</code> en otro dominio (Render, Railway, Cloud Run), indícalo aquí:
             </p>
             <div class="api-key-row">
-              <input id="gemini-key-input" type="password" placeholder="AIza..." autocomplete="off" />
-              <button id="btn-save-key" class="btn-primary-sm" type="button">Guardar</button>
+              <input id="server-url-input" type="url" placeholder="https://tu-servidor-nexus.onrender.com (opcional)" autocomplete="off" />
+              <button id="btn-save-server-url" class="btn-primary-sm" type="button">Conectar</button>
             </div>
           </div>
 
           <div class="settings-card liquid-glass-panel">
-            <h3>Sesión y Datos</h3>
+            <h3>Sesión</h3>
             <div class="setting-row">
               <span id="session-user-label">Sesión activa</span>
               <button id="btn-sign-out" class="btn-danger-sm" type="button">Cerrar sesión</button>
@@ -328,6 +339,7 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script type="module" src="firebase-cloud.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
